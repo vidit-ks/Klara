@@ -1,7 +1,17 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Camera, Check, Play, ScanFace, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Camera,
+  Check,
+  Pause,
+  Play,
+  ScanFace,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { STYLE_STORIES } from '../data/stories';
 import { ProductCard } from '../components/product/ProductCard';
@@ -24,8 +34,30 @@ export function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle');
 
+  // Mobile-only progressive reveal for Signature Bestsellers
+  const [mobileBestsellersExpanded, setMobileBestsellersExpanded] = useState(false);
+
+  // Mobile-only featured story video playback controls
+  const mobileVideoRef = useRef(null);
+  const [mobileStoryPlaying, setMobileStoryPlaying] = useState(true);
+  const [mobileStoryMuted, setMobileStoryMuted] = useState(true);
+  const [mobileStoryError, setMobileStoryError] = useState(false);
+
   const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 3);
   const bestsellingProducts = PRODUCTS.filter((p) => p.bestseller).slice(0, 4);
+  const featuredMobileStory = STYLE_STORIES[0];
+
+  const handleMobileStoryPlayToggle = () => {
+    const vid = mobileVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setMobileStoryPlaying(true);
+    } else {
+      vid.pause();
+      setMobileStoryPlaying(false);
+    }
+  };
 
   const handleNewsletter = async (e) => {
     e.preventDefault();
@@ -44,7 +76,7 @@ export function HomePage() {
       {/* 3. HERO CAMPAIGN SECTION */}
       <section
         ref={heroRef}
-        className="relative min-h-[78vh] sm:min-h-[84vh] lg:min-h-[88vh] flex items-end lg:items-center overflow-hidden border-b border-[#111111]/15"
+        className="relative min-h-[76vh] sm:min-h-[84vh] lg:min-h-[88vh] flex items-end lg:items-center overflow-hidden border-b-2 sm:border-b border-[#111111]/20 sm:border-[#111111]/15"
       >
         <motion.div style={{ y: heroImageY }} className="absolute inset-0 z-0">
           <img
@@ -52,8 +84,7 @@ export function HomePage() {
             alt="KLARA Autumn/Winter Optical & Sun Campaign"
             className="w-full h-full object-cover object-[72%_18%] sm:object-[68%_20%] lg:object-center"
           />
-          {/* High-contrast directional gradient scrims for crisp legibility on both mobile bottom crop & desktop left column */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F5F1E9] via-[#F5F1E9]/88 via-48% to-[#F5F1E9]/15 lg:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F5F1E9] via-[#F5F1E9]/90 via-48% to-[#F5F1E9]/15 lg:hidden" />
           <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#F5F1E9]/96 via-[#F5F1E9]/82 via-42% to-transparent" />
         </motion.div>
 
@@ -96,167 +127,220 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED COLLECTION SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-lg">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
-              Curated Capsule
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111]">
-              Featured Silhouettes
-            </h2>
-          </div>
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111]/45 pb-1 hover:border-[#6E5432] hover:text-[#6E5432] transition-colors self-start md:self-auto"
-          >
-            View All 14 Frames <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {featuredProducts.map((product, i) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors overflow-hidden flex flex-col shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
+      {/* 4. FEATURED COLLECTION SECTION (Mobile: 2 side-by-side cards + "View All 14 Frames" below; Tablet/Desktop: unchanged) */}
+      <section className="bg-[#FAF8F3] sm:bg-transparent border-b border-[#111111]/15 sm:border-b-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-12 pb-4 sm:pb-0 border-b border-[#111111]/12 sm:border-b-0">
+            <div className="space-y-2 sm:space-y-3 max-w-lg">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
+                Curated Capsule
+              </p>
+              <h2 className="font-serif text-[2rem] leading-tight sm:text-4xl lg:text-5xl text-[#111111]">
+                Featured Silhouettes
+              </h2>
+            </div>
+            <Link
+              to="/shop"
+              className="hidden sm:inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111]/45 pb-1 hover:border-[#6E5432] hover:text-[#6E5432] transition-colors self-start md:self-auto"
             >
-              <Link to={`/product/${product.slug}`} className="block aspect-[4/3] bg-[#E6DFD2] overflow-hidden">
-                <img
-                  src={product.images[0]}
-                  alt={product.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </Link>
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
-                    {product.category} · {product.shape}
-                  </span>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-2xl font-medium text-[#111111]">
-                      {product.name}
-                    </h3>
-                    <span className="text-sm font-semibold text-[#111111] tabular-nums">
-                      {formatINR(product.price)}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#3E3A35] line-clamp-2">{product.description}</p>
-                </div>
+              View All 14 Frames <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+            {featuredProducts.map((product, i) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className={`group bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors overflow-hidden flex-col shadow-[0_2px_12px_rgba(17,17,17,0.03)] ${
+                  i >= 2 ? 'hidden sm:flex' : 'flex'
+                }`}
+              >
                 <Link
                   to={`/product/${product.slug}`}
-                  className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] group-hover:text-[#6E5432] transition-colors pt-2 border-t border-[#111111]/10"
+                  className="block aspect-[4/3.4] sm:aspect-[4/3] bg-[#E6DFD2] overflow-hidden"
                 >
-                  Discover Piece <ArrowRight className="w-3.5 h-3.5" />
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
                 </Link>
-              </div>
-            </motion.div>
-          ))}
+                <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <span className="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#6E5432] truncate">
+                      {product.category} · {product.shape}
+                    </span>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <h3 className="font-serif text-base sm:text-2xl font-medium text-[#111111] leading-tight">
+                        {product.name}
+                      </h3>
+                      <span className="text-xs sm:text-sm font-semibold text-[#111111] tabular-nums">
+                        {formatINR(product.price)}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#3E3A35] line-clamp-1 sm:hidden">
+                      {product.subtitle}
+                    </p>
+                    <p className="hidden sm:block text-sm text-[#3E3A35] line-clamp-2">
+                      {product.description}
+                    </p>
+                  </div>
+                  <Link
+                    to={`/product/${product.slug}`}
+                    className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#111111] group-hover:text-[#6E5432] transition-colors pt-2 border-t border-[#111111]/10"
+                  >
+                    Discover <span className="hidden sm:inline">Piece</span>
+                    <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Mobile-only View All 14 Frames CTA */}
+          <div className="mt-6 sm:hidden">
+            <Link
+              to="/shop"
+              className="w-full py-3.5 px-6 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-[#2a2a2a] transition-colors"
+            >
+              View All 14 Frames <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* 5. BESTSELLING EYEWEAR PRODUCTS */}
-      <section className="bg-[#E6DFD2] border-y border-[#111111]/15 py-16 sm:py-24">
+      {/* 5. BESTSELLING EYEWEAR PRODUCTS (Mobile: 2 side-by-side cards + "Load More"; Tablet/Desktop: unchanged) */}
+      <section className="bg-[#E6DFD2] border-y border-[#111111]/18 sm:border-[#111111]/15 py-14 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-12 pb-4 sm:pb-0 border-b border-[#111111]/12 sm:border-b-0">
             <div className="space-y-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
                 Most Requested
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111]">
+              <h2 className="font-serif text-[2rem] leading-tight sm:text-4xl lg:text-5xl text-[#111111]">
                 Signature Bestsellers
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:text-[#6E5432] border-b border-[#111111]/40 pb-1 inline-flex items-center gap-2 self-start md:self-auto"
+              className="hidden sm:inline-flex text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:text-[#6E5432] border-b border-[#111111]/40 pb-1 items-center gap-2 self-start md:self-auto"
             >
               Shop Full Archive <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {bestsellingProducts.map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={idx}
+                className={!mobileBestsellersExpanded && idx >= 2 ? 'hidden sm:flex' : ''}
+              />
             ))}
           </div>
+
+          {/* Mobile-only Load More toggle */}
+          {!mobileBestsellersExpanded && bestsellingProducts.length > 2 && (
+            <div className="mt-6 sm:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileBestsellersExpanded(true)}
+                className="w-full py-3.5 px-6 bg-[#FFFFFF] border border-[#111111] text-[#111111] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#111111] hover:text-[#F5F1E9] transition-colors flex items-center justify-center gap-2"
+              >
+                Load More
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* 6. SUNGLASSES & OPTICAL COLLECTIONS SPLIT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {/* Sunglasses */}
-          <Link
-            to="/shop?category=Sunglasses"
-            className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
-          >
-            <img
-              src="/images/editorial/editorial-sunglasses.jpg"
-              alt="KLARA Sunglasses Collection"
-              loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-48% to-[#111111]/10" />
-            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
-                UV400 & Polarized Optics
-              </p>
-              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
-                The Sun Collection
-              </h3>
-              <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
-                Sculpted cellulose acetate and Sabae titanium frames calibrated for bright daylight.
-              </p>
-              <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
-                Shop Sunglasses <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </Link>
+      <section className="bg-[#F5F1E9] border-b border-[#111111]/15 sm:border-b-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+          {/* Mobile-only section heading for unmistakable section boundary */}
+          <div className="sm:hidden mb-6 pb-3.5 border-b border-[#111111]/12 space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
+              Explore By Category
+            </p>
+            <h2 className="font-serif text-[2rem] leading-tight text-[#111111]">
+              Sun & Optical Worlds
+            </h2>
+          </div>
 
-          {/* Optical */}
-          <Link
-            to="/shop?category=Optical"
-            className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
-          >
-            <img
-              src="/images/editorial/editorial-optical.jpg"
-              alt="KLARA Optical Frames Collection"
-              loading="lazy"
-              className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-48% to-[#111111]/10" />
-            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
-                Prescription & Blue-Light Ready
-              </p>
-              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
-                Optical Architecture
-              </h3>
-              <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
-                Featherweight wirework and balanced panto silhouettes for effortless daily focus.
-              </p>
-              <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
-                Shop Optical Frames <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+            {/* Sunglasses */}
+            <Link
+              to="/shop?category=Sunglasses"
+              className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
+            >
+              <img
+                src="/images/editorial/editorial-sunglasses.jpg"
+                alt="KLARA Sunglasses Collection"
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-48% to-[#111111]/10" />
+              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
+                  UV400 & Polarized Optics
+                </p>
+                <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                  The Sun Collection
+                </h3>
+                <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
+                  Sculpted cellulose acetate and Sabae titanium frames calibrated for bright daylight.
+                </p>
+                <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
+                  Shop Sunglasses <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Optical */}
+            <Link
+              to="/shop?category=Optical"
+              className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
+            >
+              <img
+                src="/images/editorial/editorial-optical.jpg"
+                alt="KLARA Optical Frames Collection"
+                loading="lazy"
+                className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-48% to-[#111111]/10" />
+              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
+                  Prescription & Blue-Light Ready
+                </p>
+                <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                  Optical Architecture
+                </h3>
+                <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
+                  Featherweight wirework and balanced panto silhouettes for effortless daily focus.
+                </p>
+                <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
+                  Shop Optical Frames <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 7. VIRTUAL TRY-ON PROMOTIONAL SECTION */}
       <section className="bg-[#FFFFFF] border-y border-[#111111]/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 order-2 lg:order-1 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#F5F1E9] border border-[#111111]/20 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
               <Camera className="w-3.5 h-3.5" /> Real-Time Landmark Fitting
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
+            <h2 className="font-serif text-[2rem] sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
               Try Every Frame Live, Before It Arrives
             </h2>
             <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed max-w-lg">
@@ -281,7 +365,7 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/virtual-try-on"
-                className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
+                className="w-full sm:w-auto justify-center px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
               >
                 Launch Virtual Try-On <ArrowRight className="w-4 h-4" />
               </Link>
@@ -307,74 +391,155 @@ export function HomePage() {
       </section>
 
       {/* 8. FACE SHAPE FINDER PROMOTIONAL SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
-              <img
-                src="/images/editorial/editorial-faceshape.jpg"
-                alt="KLARA Face Shape Proportion Study"
-                loading="lazy"
-                className="w-full h-full object-cover object-top"
-              />
+      <section className="bg-[#FAF8F3] sm:bg-transparent border-b border-[#111111]/15 sm:border-b-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
+                <img
+                  src="/images/editorial/editorial-faceshape.jpg"
+                  alt="KLARA Face Shape Proportion Study"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E6DFD2] border border-[#111111]/15 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
-              <ScanFace className="w-3.5 h-3.5" /> Facial Proportion Guide
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
-              Tailored Proportions for Your Bone Structure
-            </h2>
-            <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed max-w-lg">
-              Upload a portrait or use your camera for an instant geometric styling suggestion across
-              Oval, Round, Square, Heart, and Diamond silhouettes.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {['Oval', 'Round', 'Square', 'Heart', 'Diamond'].map((shape) => (
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E6DFD2] border border-[#111111]/15 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
+                <ScanFace className="w-3.5 h-3.5" /> Facial Proportion Guide
+              </div>
+              <h2 className="font-serif text-[2rem] sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
+                Tailored Proportions for Your Bone Structure
+              </h2>
+              <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed max-w-lg">
+                Upload a portrait or use your camera for an instant geometric styling suggestion across
+                Oval, Round, Square, Heart, and Diamond silhouettes.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {['Oval', 'Round', 'Square', 'Heart', 'Diamond'].map((shape) => (
+                  <Link
+                    key={shape}
+                    to={`/face-shape-finder?shape=${shape}`}
+                    className="px-4 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs font-medium uppercase tracking-[0.16em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors"
+                  >
+                    {shape}
+                  </Link>
+                ))}
+              </div>
+              <div className="pt-2">
                 <Link
-                  key={shape}
-                  to={`/face-shape-finder?shape=${shape}`}
-                  className="px-4 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs font-medium uppercase tracking-[0.16em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors"
+                  to="/face-shape-finder"
+                  className="w-full sm:w-auto justify-center px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
                 >
-                  {shape}
+                  Find Your Frame Shape <ArrowRight className="w-4 h-4" />
                 </Link>
-              ))}
-            </div>
-            <div className="pt-2">
-              <Link
-                to="/face-shape-finder"
-                className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
-              >
-                Find Your Frame Shape <ArrowRight className="w-4 h-4" />
-              </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. VIDEO COMMERCE / STYLE STORIES SECTION */}
-      <section className="bg-[#111111] text-[#F5F1E9] py-16 sm:py-24">
+      {/* 9. VIDEO COMMERCE / STYLE STORIES SECTION (Mobile: 1 featured story card + "Browse All Catalogs"; Tablet/Desktop: unchanged) */}
+      <section className="bg-[#111111] text-[#F5F1E9] py-14 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="space-y-3">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-12 pb-4 sm:pb-0 border-b border-white/15 sm:border-b-0">
+            <div className="space-y-2 sm:space-y-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4B88C]">
                 Editorial Cinema
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#FFFFFF]">
+              <h2 className="font-serif text-[2rem] leading-tight sm:text-4xl lg:text-5xl text-[#FFFFFF]">
                 Style Stories in Motion
               </h2>
             </div>
             <Link
               to="/video-commerce"
-              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#D4B88C] pb-1 hover:text-[#D4B88C] transition-colors self-start md:self-auto"
+              className="hidden sm:inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#D4B88C] pb-1 hover:text-[#D4B88C] transition-colors self-start md:self-auto"
             >
               Watch & Shop All Reels <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Mobile-only single featured video/story card with visible controls + Browse All Catalogs */}
+          <div className="sm:hidden space-y-6">
+            <div className="relative aspect-[3/4] max-w-sm mx-auto bg-[#1E1E1E] border border-white/20 overflow-hidden">
+              {mobileStoryError ? (
+                <img
+                  src={featuredMobileStory.poster}
+                  alt={featuredMobileStory.title}
+                  className="w-full h-full object-cover object-top"
+                />
+              ) : (
+                <video
+                  ref={mobileVideoRef}
+                  src={featuredMobileStory.videoSrc}
+                  poster={featuredMobileStory.poster}
+                  autoPlay
+                  loop
+                  muted={mobileStoryMuted}
+                  playsInline
+                  onError={() => setMobileStoryError(true)}
+                  className="w-full h-full object-cover"
+                />
+              )}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-42% to-[#111111]/15 pointer-events-none" />
+
+              {!mobileStoryError && (
+                <div className="absolute top-3.5 right-3.5 flex items-center gap-2 z-10">
+                  <button
+                    type="button"
+                    onClick={handleMobileStoryPlayToggle}
+                    className="w-9 h-9 rounded-full bg-[#111111]/85 backdrop-blur-xs border border-white/35 text-[#FFFFFF] flex items-center justify-center hover:bg-[#D4B88C] hover:text-[#111111] transition-colors"
+                    aria-label={mobileStoryPlaying ? 'Pause story video' : 'Play story video'}
+                  >
+                    {mobileStoryPlaying ? (
+                      <Pause className="w-4 h-4" />
+                    ) : (
+                      <Play className="w-4 h-4 ml-0.5" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileStoryMuted((m) => !m)}
+                    className="w-9 h-9 rounded-full bg-[#111111]/85 backdrop-blur-xs border border-white/35 text-[#FFFFFF] flex items-center justify-center hover:bg-[#D4B88C] hover:text-[#111111] transition-colors"
+                    aria-label={mobileStoryMuted ? 'Unmute story video' : 'Mute story video'}
+                  >
+                    {mobileStoryMuted ? (
+                      <VolumeX className="w-4 h-4" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              )}
+
+              <div className="absolute inset-x-5 bottom-5 space-y-2 pointer-events-none">
+                <span className="inline-block px-2.5 py-0.5 bg-[#D4B88C] text-[#111111] text-[9px] font-semibold uppercase tracking-[0.2em]">
+                  Featured Film · {featuredMobileStory.duration}
+                </span>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2CCA8]">
+                  {featuredMobileStory.subtitle}
+                </p>
+                <h3 className="font-serif text-3xl text-[#FFFFFF] leading-tight">
+                  {featuredMobileStory.title}
+                </h3>
+                <p className="text-xs text-[#E5E0D6] leading-relaxed">
+                  {featuredMobileStory.editorialNote}
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/video-commerce"
+              className="w-full py-3.5 px-6 bg-[#F5F1E9] text-[#111111] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#D4B88C] transition-colors flex items-center justify-center gap-2"
+            >
+              Browse All Catalogs <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Tablet & Desktop 4-card grid (preserved untouched) */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {STYLE_STORIES.map((story) => {
               const linked = PRODUCTS.find((p) => p.id === story.productId);
               return (
@@ -414,59 +579,61 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. BRAND STORY / CRAFTSMANSHIP SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432]">
-              The KLARA Atelier
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
-              Precision Optics, <br />
-              Quiet Permanence.
-            </h2>
-            <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed">
-              Every KLARA frame passes through forty-two hand-finishing stages. From plant-derived
-              Mazzucchelli cellulose acetate cured for six months to featherweight Sabae titanium
-              hinges, our standard is accessible luxury built to age gracefully alongside you.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3">
-              <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
-                <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
-                <h3 className="font-serif text-xl font-medium text-[#111111]">
-                  Italian Cellulose Acetate
-                </h3>
-                <p className="text-xs text-[#3E3A35] leading-relaxed">
-                  Hypoallergenic bio-acetate tumbled in beechwood chips for 72 hours for organic lustre.
-                </p>
-              </div>
-              <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
-                <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
-                <h3 className="font-serif text-xl font-medium text-[#111111]">
-                  Sabae Beta-Titanium
-                </h3>
-                <p className="text-xs text-[#3E3A35] leading-relaxed">
-                  Corrosion-proof memory titanium engineered for balanced temple poise and 14g lightness.
-                </p>
+      {/* 10. BRAND STORY / THE KLARA ATELIER (Exact label, typography, wording preserved on mobile & desktop) */}
+      <section className="bg-[#F5F1E9] border-t border-[#111111]/15 sm:border-t-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432]">
+                The KLARA Atelier
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
+                Precision Optics, <br />
+                Quiet Permanence.
+              </h2>
+              <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed">
+                Every KLARA frame passes through forty-two hand-finishing stages. From plant-derived
+                Mazzucchelli cellulose acetate cured for six months to featherweight Sabae titanium
+                hinges, our standard is accessible luxury built to age gracefully alongside you.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3">
+                <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
+                  <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
+                  <h3 className="font-serif text-xl font-medium text-[#111111]">
+                    Italian Cellulose Acetate
+                  </h3>
+                  <p className="text-xs text-[#3E3A35] leading-relaxed">
+                    Hypoallergenic bio-acetate tumbled in beechwood chips for 72 hours for organic lustre.
+                  </p>
+                </div>
+                <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
+                  <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
+                  <h3 className="font-serif text-xl font-medium text-[#111111]">
+                    Sabae Beta-Titanium
+                  </h3>
+                  <p className="text-xs text-[#3E3A35] leading-relaxed">
+                    Corrosion-proof memory titanium engineered for balanced temple poise and 14g lightness.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
-              <img
-                src="/images/editorial/editorial-craftsmanship.jpg"
-                alt="Hand-polished acetate and champagne gold hinge craftsmanship"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+            <div className="lg:col-span-6">
+              <div className="aspect-[4/3] bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
+                <img
+                  src="/images/editorial/editorial-craftsmanship.jpg"
+                  alt="Hand-polished acetate and champagne gold hinge craftsmanship"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 11. NEWSLETTER SUBSCRIPTION SECTION */}
-      <section className="bg-[#E6DFD2] border-t border-[#111111]/15 py-16 sm:py-20">
+      <section className="bg-[#E6DFD2] border-t border-[#111111]/18 sm:border-[#111111]/15 py-14 sm:py-20">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6E5432]">
             Private Dispatch
