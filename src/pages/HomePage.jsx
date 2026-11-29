@@ -95,7 +95,7 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl space-y-5 sm:space-y-6"
           >
-            <p className="inline-block px-3 py-1 bg-[#FFFFFF]/90 border border-[#111111]/15 text-[11px] uppercase tracking-[0.26em] text-[#6E5432] font-semibold">
+            <p className="hidden sm:inline-block px-3 py-1 bg-[#FFFFFF]/90 border border-[#111111]/15 text-[11px] uppercase tracking-[0.26em] text-[#6E5432] font-semibold">
               Edition 04 · Sun & Optical Atelier
             </p>
 
@@ -579,39 +579,39 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. BRAND STORY / THE KLARA ATELIER (Exact label, typography, wording preserved on mobile & desktop) */}
+      {/* 10. BRAND STORY / THE KLARA ATELIER (Compact on mobile; unchanged on tablet/desktop) */}
       <section className="bg-[#F5F1E9] border-t border-[#111111]/15 sm:border-t-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-3.5 sm:space-y-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432]">
                 The KLARA Atelier
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
+              <h2 className="font-serif text-[1.75rem] sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
                 Precision Optics, <br />
                 Quiet Permanence.
               </h2>
-              <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed">
+              <p className="text-xs sm:text-base text-[#3E3A35] leading-relaxed">
                 Every KLARA frame passes through forty-two hand-finishing stages. From plant-derived
                 Mazzucchelli cellulose acetate cured for six months to featherweight Sabae titanium
                 hinges, our standard is accessible luxury built to age gracefully alongside you.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3">
-                <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
-                  <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
-                  <h3 className="font-serif text-xl font-medium text-[#111111]">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-5 pt-1 sm:pt-3">
+                <div className="p-3 sm:p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1 sm:space-y-1.5">
+                  <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6E5432]" strokeWidth={1.75} />
+                  <h3 className="font-serif text-[15px] sm:text-xl font-medium text-[#111111] leading-snug">
                     Italian Cellulose Acetate
                   </h3>
-                  <p className="text-xs text-[#3E3A35] leading-relaxed">
+                  <p className="text-[11px] sm:text-xs text-[#3E3A35] leading-snug sm:leading-relaxed">
                     Hypoallergenic bio-acetate tumbled in beechwood chips for 72 hours for organic lustre.
                   </p>
                 </div>
-                <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
-                  <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
-                  <h3 className="font-serif text-xl font-medium text-[#111111]">
+                <div className="p-3 sm:p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1 sm:space-y-1.5">
+                  <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6E5432]" strokeWidth={1.75} />
+                  <h3 className="font-serif text-[15px] sm:text-xl font-medium text-[#111111] leading-snug">
                     Sabae Beta-Titanium
                   </h3>
-                  <p className="text-xs text-[#3E3A35] leading-relaxed">
+                  <p className="text-[11px] sm:text-xs text-[#3E3A35] leading-snug sm:leading-relaxed">
                     Corrosion-proof memory titanium engineered for balanced temple poise and 14g lightness.
                   </p>
                 </div>
@@ -619,7 +619,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
+              <div className="aspect-[16/10] sm:aspect-[4/3] bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
                 <img
                   src="/images/editorial/editorial-craftsmanship.jpg"
                   alt="Hand-polished acetate and champagne gold hinge craftsmanship"
