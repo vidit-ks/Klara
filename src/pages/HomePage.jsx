@@ -155,7 +155,7 @@ export function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={`group bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors overflow-hidden flex-col shadow-[0_2px_12px_rgba(17,17,17,0.03)] ${
+                className={`group h-full min-w-0 bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors overflow-hidden flex-col shadow-[0_2px_12px_rgba(17,17,17,0.03)] ${
                   i >= 2 ? 'hidden sm:flex' : 'flex'
                 }`}
               >
@@ -273,11 +273,11 @@ export function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
             {/* Sunglasses */}
             <Link
               to="/shop?category=Sunglasses"
-              className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
+              className="group relative aspect-[3/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20 min-w-0"
             >
               <img
                 src="/images/editorial/editorial-sunglasses.jpg"
@@ -285,19 +285,20 @@ export function HomePage() {
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-48% to-[#111111]/10" />
-              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
-                  UV400 & Polarized Optics
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-50% to-[#111111]/10" />
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-1 sm:space-y-2">
+                <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#E2CCA8]">
+                  UV400 & Polarized
                 </p>
-                <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                <h3 className="font-serif text-lg sm:text-3xl lg:text-4xl text-[#FFFFFF] leading-tight">
                   The Sun Collection
                 </h3>
-                <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
+                <p className="hidden sm:block text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
                   Sculpted cellulose acetate and Sabae titanium frames calibrated for bright daylight.
                 </p>
-                <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
-                  Shop Sunglasses <ArrowRight className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 pt-1 sm:pt-2 text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-0.5 sm:pb-1">
+                  Shop Sun <span className="hidden sm:inline">glasses</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
               </div>
             </Link>
@@ -305,7 +306,7 @@ export function HomePage() {
             {/* Optical */}
             <Link
               to="/shop?category=Optical"
-              className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
+              className="group relative aspect-[3/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20 min-w-0"
             >
               <img
                 src="/images/editorial/editorial-optical.jpg"
@@ -313,19 +314,20 @@ export function HomePage() {
                 loading="lazy"
                 className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-48% to-[#111111]/10" />
-              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
-                  Prescription & Blue-Light Ready
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-50% to-[#111111]/10" />
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-1 sm:space-y-2">
+                <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#E2CCA8]">
+                  Prescription Ready
                 </p>
-                <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                <h3 className="font-serif text-lg sm:text-3xl lg:text-4xl text-[#FFFFFF] leading-tight">
                   Optical Architecture
                 </h3>
-                <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
+                <p className="hidden sm:block text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
                   Featherweight wirework and balanced panto silhouettes for effortless daily focus.
                 </p>
-                <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
-                  Shop Optical Frames <ArrowRight className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 pt-1 sm:pt-2 text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-0.5 sm:pb-1">
+                  Shop Optical <span className="hidden sm:inline">Frames</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
               </div>
             </Link>

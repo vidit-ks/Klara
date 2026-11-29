@@ -23,7 +23,7 @@ export function ProductCard({ product, index = 0, className = '' }) {
       transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group flex flex-col bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors duration-300 shadow-[0_2px_10px_rgba(17,17,17,0.03)] ${className}`}
+      className={`group flex flex-col h-full min-w-0 bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors duration-300 shadow-[0_2px_10px_rgba(17,17,17,0.03)] ${className}`}
     >
       {/* Image Frame */}
       <div className="relative aspect-[4/3.4] sm:aspect-[4/3] bg-[#E6DFD2] overflow-hidden">
