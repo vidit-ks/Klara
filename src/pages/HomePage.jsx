@@ -95,10 +95,6 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl space-y-5 sm:space-y-6"
           >
-            <p className="hidden sm:inline-block px-3 py-1 bg-[#FFFFFF]/90 border border-[#111111]/15 text-[11px] uppercase tracking-[0.26em] text-[#6E5432] font-semibold">
-              Edition 04 · Sun & Optical Atelier
-            </p>
-
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.6rem] leading-[1.02] text-[#111111] font-normal">
               See Yourself <br />
               <span className="italic font-normal text-[#6E5432]">Differently.</span>
