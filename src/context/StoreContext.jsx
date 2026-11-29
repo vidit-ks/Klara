@@ -35,7 +35,11 @@ export function StoreProvider({ children }) {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState(null);
+  const [quickViewState, setQuickViewState] = useState({ product: null, variantName: null });
+  const quickViewProduct = quickViewState.product;
+  const quickViewVariant = quickViewState.variantName;
+  const setQuickViewProduct = (product, variantName = null) =>
+    setQuickViewState({ product, variantName });
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
@@ -206,6 +210,7 @@ export function StoreProvider({ children }) {
         isWishlistOpen,
         setIsWishlistOpen,
         quickViewProduct,
+        quickViewVariant,
         setQuickViewProduct,
         toasts,
         totals,

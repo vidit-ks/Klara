@@ -14,6 +14,11 @@ export function ProductCard({ product, index = 0, className = '' }) {
   const activeVariant = product.variants[selectedVarIdx] || product.variants[0];
   const primaryImage = activeVariant.image || product.images[0];
   const secondaryImage = product.images[1] || primaryImage;
+  const showHoverSecondary =
+    hovered && selectedVarIdx === 0 && secondaryImage !== primaryImage;
+  const productUrl = `/product/${product.slug}?variant=${encodeURIComponent(
+    activeVariant.name
+  )}`;
 
   return (
     <motion.article
@@ -21,22 +26,27 @@ export function ProductCard({ product, index = 0, className = '' }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setHovered(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setHovered(false);
+      }}
       className={`group flex flex-col h-full min-w-0 bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors duration-300 shadow-[0_2px_10px_rgba(17,17,17,0.03)] ${className}`}
     >
       {/* Image Frame */}
       <div className="relative aspect-[4/3.4] sm:aspect-[4/3] bg-[#E6DFD2] overflow-hidden">
         <Link
-          to={`/product/${product.slug}`}
+          to={productUrl}
           className="block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#111111]"
         >
           <img
+            key={primaryImage}
             src={primaryImage}
-            alt={`${product.name} — ${product.subtitle}`}
+            alt={`${product.name} in ${activeVariant.name}`}
             loading="lazy"
-            className={`w-full h-full object-cover transition-all duration-700 ease-out ${
-              hovered && secondaryImage !== primaryImage
+            className={`w-full h-full object-cover transition-all duration-500 ease-out ${
+              showHoverSecondary
                 ? 'opacity-0 scale-105'
                 : 'opacity-100 group-hover:scale-105'
             }`}
@@ -47,8 +57,8 @@ export function ProductCard({ product, index = 0, className = '' }) {
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
-                hovered ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out pointer-events-none ${
+                showHoverSecondary ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
               }`}
             />
           )}
@@ -88,7 +98,7 @@ export function ProductCard({ product, index = 0, className = '' }) {
         <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3 flex items-center gap-1.5 sm:gap-2 opacity-100 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:opacity-100 lg:group-focus-within:translate-y-0 transition-all duration-300">
           <button
             type="button"
-            onClick={() => setQuickViewProduct(product)}
+            onClick={() => setQuickViewProduct(product, activeVariant.name)}
             className="flex-1 py-2 sm:py-2.5 px-2 sm:px-3 bg-[#FFFFFF]/96 backdrop-blur-xs border border-[#111111]/25 text-[#111111] text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
             <Eye className="w-3 h-3 shrink-0" />
@@ -99,7 +109,7 @@ export function ProductCard({ product, index = 0, className = '' }) {
             type="button"
             onClick={() => addToCart(product, activeVariant.name, 1, true)}
             className="py-2 sm:py-2.5 px-2.5 sm:px-3.5 bg-[#111111] text-[#F5F1E9] text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] hover:bg-[#2b2b2b] transition-colors flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-            aria-label={`Add ${product.name} to bag`}
+            aria-label={`Add ${product.name} (${activeVariant.name}) to bag`}
           >
             <ShoppingBag className="w-3 h-3 shrink-0" /> Add
           </button>
@@ -111,7 +121,7 @@ export function ProductCard({ product, index = 0, className = '' }) {
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <Link
-              to={`/product/${product.slug}`}
+              to={productUrl}
               className="font-serif text-base sm:text-xl font-medium text-[#111111] hover:text-[#6E5432] transition-colors leading-tight"
             >
               {product.name}
@@ -125,25 +135,33 @@ export function ProductCard({ product, index = 0, className = '' }) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2 sm:pt-2.5 border-t border-[#111111]/12">
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {product.variants.map((variant, idx) => (
-              <button
-                key={variant.name}
-                type="button"
-                onClick={() => setSelectedVarIdx(idx)}
-                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
-                  idx === selectedVarIdx
-                    ? 'border-[#111111] scale-115 ring-2 ring-[#B69A72]'
-                    : 'border-[#111111]/35 hover:scale-110'
-                }`}
-                style={{ backgroundColor: variant.swatch }}
-                title={variant.name}
-                aria-label={`View ${product.name} in ${variant.name}`}
-              />
-            ))}
+        <div className="flex items-center justify-between gap-1.5 pt-2 sm:pt-2.5 border-t border-[#111111]/12">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" role="group" aria-label={`Frame variations for ${product.name}`}>
+            {product.variants.map((variant, idx) => {
+              const isSelected = idx === selectedVarIdx;
+              return (
+                <button
+                  key={variant.name}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedVarIdx(idx);
+                    setHovered(false);
+                  }}
+                  aria-pressed={isSelected}
+                  className={`w-5 h-5 sm:w-4 sm:h-4 rounded-full border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
+                    isSelected
+                      ? 'border-[#111111] scale-110 ring-2 ring-[#111111] ring-offset-1 ring-offset-[#FFFFFF]'
+                      : 'border-[#111111]/35 opacity-80 hover:opacity-100 hover:scale-110'
+                  }`}
+                  style={{ backgroundColor: variant.swatch }}
+                  title={variant.name}
+                  aria-label={`Select ${product.name} in ${variant.name}`}
+                />
+              );
+            })}
           </div>
-          <span className="text-[10px] sm:text-[11px] font-medium text-[#3E3A35] truncate ml-2">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-[#111111] truncate ml-1">
             {activeVariant.name}
           </span>
         </div>

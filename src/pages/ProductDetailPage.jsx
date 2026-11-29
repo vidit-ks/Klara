@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -22,47 +22,74 @@ import { EyewearFrameSvg } from '../components/brand/EyewearFrameSvg';
 
 export function ProductDetailPage() {
   const { slug } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const product = getProductBySlug(slug);
   const { addToCart, wishlist, toggleWishlist } = useStore();
 
+  const variantParam = searchParams.get('variant');
+  const initialVariantIdx = product && variantParam
+    ? Math.max(0, product.variants.findIndex((v) => v.name === variantParam))
+    : 0;
+
+  const stateKey = `${slug}:${variantParam || ''}`;
   const [stateBySlug, setStateBySlug] = useState({
-    slug,
-    variantIdx: 0,
+    key: stateKey,
+    variantIdx: initialVariantIdx,
     media: 'image-0',
     videoPlaying: true,
     videoError: false,
   });
 
   const current =
-    stateBySlug.slug === slug
+    stateBySlug.key === stateKey
       ? stateBySlug
-      : { slug, variantIdx: 0, media: 'image-0', videoPlaying: true, videoError: false };
+      : {
+          key: stateKey,
+          variantIdx: initialVariantIdx,
+          media: 'image-0',
+          videoPlaying: true,
+          videoError: false,
+        };
 
   const selectedVariantIdx = current.variantIdx;
   const activeMedia = current.media;
   const videoPlaying = current.videoPlaying;
   const videoError = current.videoError;
 
-  const setSelectedVariantIdx = (variantIdx) =>
-    setStateBySlug({ ...current, slug, variantIdx });
+  const selectVariant = (variantIdx) => {
+    const chosen = product?.variants[variantIdx];
+    setStateBySlug({
+      key: chosen ? `${slug}:${chosen.name}` : stateKey,
+      variantIdx,
+      media: 'image-0',
+      videoPlaying: true,
+      videoError: false,
+    });
+    if (chosen) {
+      const next = new URLSearchParams(searchParams);
+      next.set('variant', chosen.name);
+      setSearchParams(next, { replace: true });
+    }
+  };
   const setActiveMedia = (media) =>
-    setStateBySlug({ ...current, slug, media });
+    setStateBySlug((prev) => ({ ...(prev.key === stateKey ? prev : current), media }));
   const setVideoPlaying = (vp) =>
-    setStateBySlug({ ...current, slug, videoPlaying: vp });
+    setStateBySlug((prev) => ({ ...(prev.key === stateKey ? prev : current), videoPlaying: vp }));
   const setVideoError = (ve) =>
-    setStateBySlug({ ...current, slug, videoError: ve });
+    setStateBySlug((prev) => ({ ...(prev.key === stateKey ? prev : current), videoError: ve }));
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
-  const relatedProducts = useMemo(() => {
-    if (!product) return [];
-    return PRODUCTS.filter((p) => p.id !== product.id)
-      .sort((a, b) => {
-        const scoreA = (a.category === product.category ? 2 : 0) + (a.shape === product.shape ? 1 : 0);
-        const scoreB = (b.category === product.category ? 2 : 0) + (b.shape === product.shape ? 1 : 0);
-        return scoreB - scoreA;
-      })
-      .slice(0, 4);
-  }, [product]);
+  const relatedProducts = !product
+    ? []
+    : PRODUCTS.filter((p) => p.id !== product.id)
+        .sort((a, b) => {
+          const scoreA =
+            (a.category === product.category ? 2 : 0) + (a.shape === product.shape ? 1 : 0);
+          const scoreB =
+            (b.category === product.category ? 2 : 0) + (b.shape === product.shape ? 1 : 0);
+          return scoreB - scoreA;
+        })
+        .slice(0, 4);
 
   if (!product) {
     return (
@@ -249,18 +276,18 @@ export function ProductDetailPage() {
                   <button
                     key={variant.name}
                     type="button"
-                    onClick={() => {
-                      setSelectedVariantIdx(idx);
-                      setActiveMedia('image-0');
-                    }}
-                    className={`inline-flex items-center gap-2.5 px-3.5 py-2 border text-xs transition-colors ${
+                    aria-pressed={idx === selectedVariantIdx}
+                    onClick={() => selectVariant(idx)}
+                    className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 border text-xs transition-colors ${
                       idx === selectedVariantIdx
-                        ? 'border-[#111111] bg-[#FFFFFF] text-[#111111] font-semibold ring-1 ring-[#111111]'
-                        : 'border-[#111111]/25 bg-[#FFFFFF]/60 text-[#3E3A35] hover:border-[#111111] hover:text-[#111111]'
+                        ? 'border-[#111111] bg-[#111111] text-[#F5F1E9] font-semibold'
+                        : 'border-[#111111]/25 bg-[#FFFFFF] text-[#3E3A35] hover:border-[#111111] hover:text-[#111111]'
                     }`}
                   >
                     <span
-                      className="w-3.5 h-3.5 rounded-full border border-[#111111]/30"
+                      className={`w-3.5 h-3.5 rounded-full border ${
+                        idx === selectedVariantIdx ? 'border-white/70' : 'border-[#111111]/30'
+                      }`}
                       style={{ backgroundColor: variant.swatch }}
                     />
                     <span>{variant.name}</span>

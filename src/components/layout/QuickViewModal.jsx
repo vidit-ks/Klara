@@ -8,15 +8,20 @@ import { formatDimensions, formatINR } from '../../lib/format';
 export function QuickViewModal() {
   const {
     quickViewProduct,
+    quickViewVariant,
     setQuickViewProduct,
     addToCart,
     wishlist,
     toggleWishlist,
   } = useStore();
 
-  const [variantSelection, setVariantSelection] = useState({ id: null, idx: 0 });
+  const [variantSelection, setVariantSelection] = useState({ key: null, idx: 0 });
+  const modalKey = quickViewProduct ? `${quickViewProduct.id}:${quickViewVariant || ''}` : null;
+  const defaultIdx = quickViewProduct && quickViewVariant
+    ? Math.max(0, quickViewProduct.variants.findIndex((v) => v.name === quickViewVariant))
+    : 0;
   const selectedVariantIdx =
-    variantSelection.id === quickViewProduct?.id ? variantSelection.idx : 0;
+    variantSelection.key === modalKey ? variantSelection.idx : defaultIdx;
 
   if (!quickViewProduct) return null;
 
@@ -98,8 +103,9 @@ export function QuickViewModal() {
                       key={variant.name}
                       type="button"
                       onClick={() =>
-                        setVariantSelection({ id: quickViewProduct.id, idx })
+                        setVariantSelection({ key: modalKey, idx })
                       }
+                      aria-pressed={idx === selectedVariantIdx}
                       className={`w-7 h-7 rounded-full border transition-all flex items-center justify-center ${
                         idx === selectedVariantIdx
                           ? 'border-[#111111] scale-110 ring-2 ring-[#B69A72]'
@@ -151,14 +157,18 @@ export function QuickViewModal() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
-                  to={`/virtual-try-on?product=${quickViewProduct.slug}`}
+                  to={`/virtual-try-on?product=${quickViewProduct.slug}&variant=${encodeURIComponent(
+                    activeVariant.name
+                  )}`}
                   onClick={() => setQuickViewProduct(null)}
                   className="py-2.5 px-4 bg-[#FFFFFF] border border-[#111111]/30 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Camera className="w-3.5 h-3.5 text-[#B69A72]" /> Try On
                 </Link>
                 <Link
-                  to={`/product/${quickViewProduct.slug}`}
+                  to={`/product/${quickViewProduct.slug}?variant=${encodeURIComponent(
+                    activeVariant.name
+                  )}`}
                   onClick={() => setQuickViewProduct(null)}
                   className="py-2.5 px-4 bg-[#FFFFFF] border border-[#111111]/30 text-xs font-medium uppercase tracking-[0.14em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] flex items-center justify-center gap-1.5 transition-colors"
                 >
