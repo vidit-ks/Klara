@@ -154,26 +154,26 @@ export function CheckoutPage() {
   return (
     <div className="bg-[#F5F1E9] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#171717]/10 pb-6">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#111111]/15 pb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B69A72]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432]">
               KLARA Atelier Dispatch
             </p>
-            <h1 className="font-serif text-4xl text-[#171717] mt-1">Checkout</h1>
+            <h1 className="font-serif text-4xl text-[#111111] mt-1">Checkout</h1>
           </div>
           <Link
             to="/shop"
-            className="text-xs uppercase tracking-[0.18em] text-[#5A554E] hover:text-[#171717] inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.18em] text-[#3E3A35] hover:text-[#111111] inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Continue Shopping
           </Link>
         </div>
 
         {/* Honest Test Mode Notice */}
-        <div className="mb-8 p-4 bg-[#FFFFFF] border border-[#B69A72]/50 flex items-start gap-3 text-xs text-[#5A554E]">
-          <Info className="w-4 h-4 text-[#B69A72] shrink-0 mt-0.5" />
+        <div className="mb-8 p-4 bg-[#FFFFFF] border border-[#6E5432]/45 flex items-start gap-3 text-xs text-[#3E3A35]">
+          <Info className="w-4 h-4 text-[#6E5432] shrink-0 mt-0.5" />
           <p>
-            <strong>Razorpay Test Mode Notice:</strong> This checkout demonstrates the end-to-end
+            <strong className="text-[#111111]">Razorpay Test Mode Notice:</strong> This checkout demonstrates the end-to-end
             KLARA purchase flow in simulated test mode. No real financial transaction or charge is
             processed.
           </p>

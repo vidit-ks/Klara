@@ -157,15 +157,15 @@ export function FaceShapeFinderPage() {
   return (
     <div className="bg-[#F5F1E9] min-h-screen">
       {/* Header */}
-      <section className="border-b border-[#171717]/10 bg-[#EBE5D9]/60">
+      <section className="border-b border-[#111111]/15 bg-[#E6DFD2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-[#B69A72] mb-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432] mb-2">
             KLARA Optical Styling Intelligence
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#171717]">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#111111]">
             Face Shape Finder
           </h1>
-          <p className="text-sm text-[#5A554E] mt-2 max-w-2xl">
+          <p className="text-sm text-[#3E3A35] mt-2 max-w-2xl">
             Discover which KLARA frame proportions create visual equilibrium with your bone
             structure. Upload a portrait, capture via camera, or explore each silhouette profile.
           </p>
@@ -194,8 +194,8 @@ export function FaceShapeFinderPage() {
               )}
 
               {/* Subtle geometric proportion frame overlay */}
-              <div className="absolute inset-6 border border-[#B69A72]/45 pointer-events-none">
-                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#171717]/80 text-[#F5F1E9] text-[10px] uppercase tracking-[0.18em]">
+              <div className="absolute inset-5 border border-[#111111]/25 pointer-events-none">
+                <span className="absolute top-3 left-3 px-3 py-1 bg-[#111111]/92 text-[#F5F1E9] text-[10px] font-medium uppercase tracking-[0.18em]">
                   {status === 'analyzing' ? 'Analyzing...' : `${selectedShape} Profile`}
                 </span>
               </div>
@@ -232,23 +232,23 @@ export function FaceShapeFinderPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="py-3 px-4 bg-[#171717] text-[#F5F1E9] text-[11px] uppercase tracking-[0.16em] hover:bg-[#2b2b2b] transition-colors inline-flex items-center justify-center gap-2"
+                className="py-3 px-4 bg-[#111111] text-[#F5F1E9] text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-2"
               >
-                <Upload className="w-3.5 h-3.5 text-[#B69A72]" /> Upload Photo
+                <Upload className="w-3.5 h-3.5 text-[#D4B88C]" /> Upload Photo
               </button>
               <button
                 type="button"
                 onClick={startCameraCapture}
-                className="py-3 px-4 bg-[#FFFFFF] border border-[#171717]/20 text-[#171717] text-[11px] uppercase tracking-[0.16em] hover:border-[#171717] transition-colors inline-flex items-center justify-center gap-2"
+                className="py-3 px-4 bg-[#FFFFFF] border border-[#111111]/35 text-[#111111] text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors inline-flex items-center justify-center gap-2"
               >
-                <Camera className="w-3.5 h-3.5 text-[#B69A72]" /> Use Camera
+                <Camera className="w-3.5 h-3.5 text-[#6E5432]" /> Use Camera
               </button>
               <button
                 type="button"
                 onClick={runOnStudioSample}
-                className="py-3 px-4 bg-[#FFFFFF] border border-[#171717]/20 text-[#171717] text-[11px] uppercase tracking-[0.16em] hover:border-[#171717] transition-colors inline-flex items-center justify-center gap-2"
+                className="py-3 px-4 bg-[#FFFFFF] border border-[#111111]/35 text-[#111111] text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors inline-flex items-center justify-center gap-2"
               >
-                <ScanFace className="w-3.5 h-3.5 text-[#B69A72]" /> Sample Study
+                <ScanFace className="w-3.5 h-3.5 text-[#6E5432]" /> Sample Study
               </button>
             </div>
 
@@ -261,9 +261,9 @@ export function FaceShapeFinderPage() {
 
           {/* Right: Shape Category Tabs & Styling Guidance */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-[#FFFFFF] border border-[#171717]/10 p-6 sm:p-8 space-y-6">
+            <div className="bg-[#FFFFFF] border border-[#111111]/15 p-6 sm:p-8 space-y-6">
               <div className="space-y-3">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#B69A72]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
                   Select or Verify Face Shape
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -272,10 +272,10 @@ export function FaceShapeFinderPage() {
                       key={shapeKey}
                       type="button"
                       onClick={() => setSelectedShape(shapeKey)}
-                      className={`px-4 py-2.5 text-xs uppercase tracking-[0.16em] border transition-colors ${
+                      className={`px-4 py-2.5 text-xs font-medium uppercase tracking-[0.16em] border transition-colors ${
                         selectedShape === shapeKey
-                          ? 'bg-[#171717] text-[#F5F1E9] border-[#171717]'
-                          : 'bg-[#F5F1E9] text-[#171717] border-[#171717]/15 hover:border-[#171717]'
+                          ? 'bg-[#111111] text-[#F5F1E9] border-[#111111]'
+                          : 'bg-[#F5F1E9] text-[#111111] border-[#111111]/25 hover:border-[#111111]'
                       }`}
                     >
                       {shapeKey}
@@ -284,23 +284,23 @@ export function FaceShapeFinderPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#171717]/10 space-y-4">
+              <div className="pt-4 border-t border-[#111111]/12 space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-serif text-3xl sm:text-4xl text-[#171717]">
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#111111]">
                     {shapeProfile.name} Face Architecture
                   </h2>
-                  <span className="text-xs font-mono text-[#9B7F58]">
+                  <span className="text-xs font-mono font-medium text-[#6E5432]">
                     {shapeProfile.idealRatio}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#5A554E] leading-relaxed">{shapeProfile.summary}</p>
+                <p className="text-sm text-[#3E3A35] leading-relaxed">{shapeProfile.summary}</p>
 
-                <div className="p-4 bg-[#F5F1E9] border-l-2 border-[#B69A72] space-y-1.5">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#9B7F58] inline-flex items-center gap-1.5">
+                <div className="p-4 bg-[#F5F1E9] border-l-2 border-[#6E5432] space-y-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6E5432] inline-flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" /> Styling Guidance
                   </p>
-                  <p className="text-sm text-[#171717] leading-relaxed">
+                  <p className="text-sm text-[#111111] leading-relaxed">
                     {shapeProfile.stylingRule}
                   </p>
                 </div>
@@ -357,22 +357,22 @@ export function FaceShapeFinderPage() {
       </section>
 
       {/* Recommended Frames */}
-      <section className="border-t border-[#171717]/10 bg-[#EBE5D9]/55 py-16">
+      <section className="border-t border-[#111111]/15 bg-[#E6DFD2] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#9B7F58]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6E5432]">
                 Curated for {selectedShape} Proportions
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#111111] mt-1">
                 Recommended KLARA Frames
               </h2>
             </div>
             <Link
               to="/virtual-try-on"
-              className="text-xs uppercase tracking-[0.18em] text-[#171717] hover:text-[#B69A72] inline-flex items-center gap-2"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:text-[#6E5432] border-b border-[#111111]/40 pb-1 inline-flex items-center gap-2 self-start sm:self-auto"
             >
-              <Camera className="w-3.5 h-3.5 text-[#B69A72]" /> Try Them On Live
+              <Camera className="w-3.5 h-3.5 text-[#6E5432]" /> Try Them On Live
             </Link>
           </div>
 

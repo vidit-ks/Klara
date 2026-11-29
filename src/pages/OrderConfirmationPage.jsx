@@ -29,23 +29,23 @@ export function OrderConfirmationPage() {
     <div className="bg-[#F5F1E9] min-h-screen py-14 sm:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="bg-[#FFFFFF] border border-[#171717]/10 p-6 sm:p-10 space-y-6">
-          <div className="flex items-start gap-4 border-b border-[#171717]/10 pb-6">
-            <CheckCircle2 className="w-8 h-8 text-[#B69A72] shrink-0 mt-1" strokeWidth={1.5} />
+          <div className="flex items-start gap-4 border-b border-[#111111]/15 pb-6">
+            <CheckCircle2 className="w-8 h-8 text-[#6E5432] shrink-0 mt-1" strokeWidth={1.6} />
             <div className="space-y-1">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#9B7F58]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6E5432]">
                 Demonstration Order Recorded
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl text-[#171717]">
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#111111]">
                 Thank You, {order.customer.fullName}
               </h1>
-              <p className="text-xs font-mono text-[#5A554E]">
+              <p className="text-xs font-mono text-[#3E3A35]">
                 Reference: {order.orderNumber} · {order.paymentMode}
               </p>
             </div>
           </div>
 
-          <div className="p-4 bg-[#F5F1E9] border border-[#B69A72]/40 flex items-start gap-2.5 text-xs text-[#5A554E]">
-            <Info className="w-4 h-4 text-[#B69A72] shrink-0 mt-0.5" />
+          <div className="p-4 bg-[#F5F1E9] border border-[#6E5432]/40 flex items-start gap-2.5 text-xs text-[#3E3A35]">
+            <Info className="w-4 h-4 text-[#6E5432] shrink-0 mt-0.5" />
             <p>
               This is a simulated demonstration order created in Razorpay Test Mode. No real payment
               was processed and no physical shipment will be dispatched.

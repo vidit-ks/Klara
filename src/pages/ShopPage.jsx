@@ -21,10 +21,10 @@ function FilterControls({
   resetAllFilters,
 }) {
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 bg-[#FFFFFF] border border-[#111111]/15 p-5">
       {/* Frame Shape */}
       <div className="space-y-3">
-        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#5A554E] font-medium">
+        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#111111] font-semibold">
           Silhouette
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -33,10 +33,10 @@ function FilterControls({
               key={s}
               type="button"
               onClick={() => setShape(s)}
-              className={`px-3 py-1.5 text-xs border transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
                 shape === s
-                  ? 'bg-[#171717] text-[#F5F1E9] border-[#171717]'
-                  : 'bg-transparent text-[#171717] border-[#171717]/15 hover:border-[#171717]'
+                  ? 'bg-[#111111] text-[#F5F1E9] border-[#111111]'
+                  : 'bg-[#F5F1E9] text-[#111111] border-[#111111]/20 hover:border-[#111111]'
               }`}
             >
               {s}
@@ -46,8 +46,8 @@ function FilterControls({
       </div>
 
       {/* Material */}
-      <div className="space-y-3">
-        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#5A554E] font-medium">
+      <div className="space-y-2.5 pt-4 border-t border-[#111111]/12">
+        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#111111] font-semibold">
           Material
         </h3>
         <div className="space-y-1.5">
@@ -58,20 +58,20 @@ function FilterControls({
               onClick={() => setMaterial(mat)}
               className={`w-full text-left px-3 py-2 text-xs border transition-colors flex items-center justify-between ${
                 material === mat
-                  ? 'bg-[#FFFFFF] border-[#B69A72] text-[#171717] font-medium'
-                  : 'bg-transparent border-transparent text-[#5A554E] hover:text-[#171717] hover:bg-[#EBE5D9]/60'
+                  ? 'bg-[#F5F1E9] border-[#111111] text-[#111111] font-semibold'
+                  : 'bg-transparent border-transparent text-[#3E3A35] hover:text-[#111111] hover:bg-[#F5F1E9]/70'
               }`}
             >
               <span>{mat}</span>
-              {material === mat && <span className="w-1.5 h-1.5 rounded-full bg-[#B69A72]" />}
+              {material === mat && <span className="w-2 h-2 rounded-full bg-[#6E5432]" />}
             </button>
           ))}
         </div>
       </div>
 
       {/* Frame Finish / Colour */}
-      <div className="space-y-3">
-        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#5A554E] font-medium">
+      <div className="space-y-2.5 pt-4 border-t border-[#111111]/12">
+        <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#111111] font-semibold">
           Frame Finish
         </h3>
         <div className="space-y-1.5">
@@ -82,12 +82,12 @@ function FilterControls({
               onClick={() => setColor(col)}
               className={`w-full text-left px-3 py-2 text-xs border transition-colors flex items-center justify-between ${
                 color === col
-                  ? 'bg-[#FFFFFF] border-[#B69A72] text-[#171717] font-medium'
-                  : 'bg-transparent border-transparent text-[#5A554E] hover:text-[#171717] hover:bg-[#EBE5D9]/60'
+                  ? 'bg-[#F5F1E9] border-[#111111] text-[#111111] font-semibold'
+                  : 'bg-transparent border-transparent text-[#3E3A35] hover:text-[#111111] hover:bg-[#F5F1E9]/70'
               }`}
             >
               <span>{col}</span>
-              {color === col && <span className="w-1.5 h-1.5 rounded-full bg-[#B69A72]" />}
+              {color === col && <span className="w-2 h-2 rounded-full bg-[#6E5432]" />}
             </button>
           ))}
         </div>
@@ -97,7 +97,7 @@ function FilterControls({
         <button
           type="button"
           onClick={resetAllFilters}
-          className="w-full py-2.5 border border-[#171717]/25 text-xs uppercase tracking-[0.18em] text-[#171717] hover:bg-[#171717] hover:text-[#F5F1E9] transition-colors"
+          className="w-full py-2.5 bg-[#FFFFFF] border border-[#111111] text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] transition-colors"
         >
           Reset All Filters
         </button>
@@ -186,33 +186,33 @@ export function ShopPage() {
   return (
     <div className="bg-[#F5F1E9] min-h-screen">
       {/* Editorial Header */}
-      <section className="border-b border-[#171717]/10 bg-[#EBE5D9]/55">
+      <section className="border-b border-[#111111]/15 bg-[#E6DFD2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-[#B69A72] mb-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432] mb-2">
             KLARA Optical & Sun Archive
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <h1 className="font-serif text-4xl sm:text-5xl text-[#171717]">
+              <h1 className="font-serif text-4xl sm:text-5xl text-[#111111]">
                 {category === 'All' ? 'The Complete Collection' : `${category} Collection`}
               </h1>
-              <p className="text-sm text-[#5A554E] mt-2 max-w-xl">
+              <p className="text-sm text-[#3E3A35] mt-2 max-w-xl">
                 Fourteen precision-balanced silhouettes spanning Italian cellulose acetate and
                 featherweight Japanese titanium.
               </p>
             </div>
 
             {/* Category Tabs */}
-            <div className="inline-flex border border-[#171717]/15 bg-[#F5F1E9] p-1 self-start">
+            <div className="inline-flex border border-[#111111]/25 bg-[#FFFFFF] p-1 self-start">
               {['All', 'Sunglasses', 'Optical'].map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => updateCategory(cat)}
-                  className={`px-4 sm:px-5 py-2 text-xs uppercase tracking-[0.16em] transition-colors ${
+                  className={`px-4 sm:px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
                     category === cat
-                      ? 'bg-[#171717] text-[#F5F1E9]'
-                      : 'text-[#5A554E] hover:text-[#171717]'
+                      ? 'bg-[#111111] text-[#F5F1E9]'
+                      : 'text-[#3E3A35] hover:text-[#111111]'
                   }`}
                 >
                   {cat}
@@ -224,20 +224,20 @@ export function ShopPage() {
       </section>
 
       {/* Toolbar: Search + Sort + Mobile Filter Toggle */}
-      <div className="border-b border-[#171717]/10 bg-[#F5F1E9] sticky top-[61px] sm:top-[69px] z-30">
+      <div className="border-b border-[#111111]/15 bg-[#F5F1E9] sticky top-[61px] sm:top-[69px] z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-1 min-w-[200px] max-w-md">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#171717]/20 text-xs uppercase tracking-[0.15em] bg-[#FFFFFF]"
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#111111]/30 text-xs font-medium uppercase tracking-[0.15em] bg-[#FFFFFF] text-[#111111]"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </button>
 
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#5A554E] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#3E3A35] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -245,20 +245,20 @@ export function ShopPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search silhouette, colour, material..."
                 aria-label="Search eyewear"
-                className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#171717]/15 text-xs text-[#171717] placeholder:text-[#5A554E]/70 focus:outline-none focus:border-[#B69A72]"
+                className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs text-[#111111] placeholder:text-[#3E3A35]/70 focus:outline-none focus:border-[#111111]"
               />
             </div>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-xs text-[#5A554E] hidden sm:inline tabular-nums">
+            <span className="text-xs font-medium text-[#3E3A35] hidden sm:inline tabular-nums">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'frame' : 'frames'}
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort products"
-              className="px-3 py-2 bg-[#FFFFFF] border border-[#171717]/15 text-xs text-[#171717] focus:outline-none focus:border-[#B69A72]"
+              className="px-3 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs font-medium text-[#111111] focus:outline-none focus:border-[#111111]"
             >
               <option value="featured">Sort: Curated</option>
               <option value="bestseller">Sort: Bestsellers</option>
@@ -291,16 +291,16 @@ export function ShopPage() {
           {/* Product Grid */}
           <main className="lg:col-span-9">
             {filteredProducts.length === 0 ? (
-              <div className="bg-[#FFFFFF] border border-[#171717]/10 p-12 text-center space-y-4">
-                <h2 className="font-serif text-3xl text-[#171717]">No frames match your selection</h2>
-                <p className="text-sm text-[#5A554E] max-w-md mx-auto">
+              <div className="bg-[#FFFFFF] border border-[#111111]/15 p-12 text-center space-y-4">
+                <h2 className="font-serif text-3xl text-[#111111]">No frames match your selection</h2>
+                <p className="text-sm text-[#3E3A35] max-w-md mx-auto">
                   Try clearing one or more silhouette, finish, or material filters to view the full
                   KLARA archive.
                 </p>
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="px-6 py-3 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.18em]"
+                  className="px-6 py-3 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.18em]"
                 >
                   Show All 14 Frames
                 </button>
@@ -325,7 +325,7 @@ export function ShopPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileFiltersOpen(false)}
-              className="fixed inset-0 bg-[#171717]/45 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#111111]/55 backdrop-blur-xs"
             />
             <motion.div
               initial={{ x: '-100%' }}
@@ -335,12 +335,12 @@ export function ShopPage() {
               className="fixed top-0 left-0 bottom-0 w-[85%] max-w-xs bg-[#F5F1E9] z-10 p-6 overflow-y-auto flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#171717]/10">
-                  <h2 className="font-serif text-2xl text-[#171717]">Filter Archive</h2>
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#111111]/15">
+                  <h2 className="font-serif text-2xl text-[#111111]">Filter Archive</h2>
                   <button
                     type="button"
                     onClick={() => setMobileFiltersOpen(false)}
-                    className="p-1.5 text-[#171717]"
+                    className="p-1.5 text-[#111111]"
                     aria-label="Close filters"
                   >
                     <X className="w-5 h-5" />
@@ -360,7 +360,7 @@ export function ShopPage() {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="mt-8 w-full py-3 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.18em]"
+                className="mt-8 w-full py-3 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.18em]"
               >
                 View {filteredProducts.length} Results
               </button>

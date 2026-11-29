@@ -67,13 +67,13 @@ export function ProductDetailPage() {
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-5">
-        <h1 className="font-serif text-4xl text-[#171717]">Silhouette Not Found</h1>
-        <p className="text-sm text-[#5A554E]">
+        <h1 className="font-serif text-4xl text-[#111111]">Silhouette Not Found</h1>
+        <p className="text-sm text-[#3E3A35]">
           The piece you requested may have moved to another seasonal archive.
         </p>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.18em]"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#111111] text-[#F5F1E9] text-xs uppercase tracking-[0.18em]"
         >
           <ArrowLeft className="w-4 h-4" /> Return to Shop
         </Link>
@@ -84,7 +84,6 @@ export function ProductDetailPage() {
   const activeVariant = product.variants[selectedVariantIdx] || product.variants[0];
   const isSaved = wishlist.includes(product.id);
 
-  // Merge variant image at index 0 with remaining gallery photos
   const galleryImages = [
     activeVariant.image || product.images[0],
     ...product.images.filter((img) => img !== (activeVariant.image || product.images[0])),
@@ -101,16 +100,16 @@ export function ProductDetailPage() {
     <div className="bg-[#F5F1E9] min-h-screen">
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
-        <nav className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-          <Link to="/" className="hover:text-[#171717]">
+        <nav className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#3E3A35]">
+          <Link to="/" className="hover:text-[#111111]">
             Home
           </Link>
           <span>/</span>
-          <Link to={`/shop?category=${product.category}`} className="hover:text-[#171717]">
+          <Link to={`/shop?category=${product.category}`} className="hover:text-[#111111]">
             {product.category}
           </Link>
           <span>/</span>
-          <span className="text-[#171717]">{product.name}</span>
+          <span className="text-[#111111] font-semibold">{product.name}</span>
         </nav>
       </div>
 
@@ -119,7 +118,7 @@ export function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left: Multi-Image Gallery + Product Demonstration Video */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative aspect-[4/3] bg-[#EBE5D9] border border-[#171717]/10 overflow-hidden">
+            <div className="relative aspect-[4/3] bg-[#E6DFD2] border border-[#111111]/18 overflow-hidden">
               {activeMedia === 'video' ? (
                 videoError ? (
                   <div className="relative w-full h-full">
@@ -128,12 +127,12 @@ export function ProductDetailPage() {
                       alt={`${product.name} demonstration`}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-4 left-4 px-3 py-1.5 bg-[#171717]/80 text-[#F5F1E9] text-xs">
+                    <span className="absolute bottom-4 left-4 px-3 py-1.5 bg-[#111111]/90 text-[#F5F1E9] text-xs">
                       Atelier motion preview unavailable on this device
                     </span>
                   </div>
                 ) : (
-                  <div className="relative w-full h-full bg-[#171717]">
+                  <div className="relative w-full h-full bg-[#111111]">
                     <video
                       key={product.demoVideo}
                       src={product.demoVideo}
@@ -148,11 +147,11 @@ export function ProductDetailPage() {
                       onPause={() => setVideoPlaying(false)}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-4 left-4 px-3 py-1 bg-[#171717]/75 backdrop-blur-xs text-[#F5F1E9] text-[10px] uppercase tracking-[0.2em] pointer-events-none flex items-center gap-1.5">
+                    <span className="absolute top-4 left-4 px-3 py-1.5 bg-[#111111]/90 backdrop-blur-xs text-[#F5F1E9] text-[10px] font-medium uppercase tracking-[0.2em] pointer-events-none flex items-center gap-1.5 border border-white/15">
                       {videoPlaying ? (
-                        <Pause className="w-3 h-3 text-[#B69A72]" />
+                        <Pause className="w-3 h-3 text-[#D4B88C]" />
                       ) : (
-                        <Play className="w-3 h-3 text-[#B69A72]" />
+                        <Play className="w-3 h-3 text-[#D4B88C]" />
                       )}
                       Product Demonstration Reel
                     </span>
@@ -178,10 +177,10 @@ export function ProductDetailPage() {
                   key={`${img}-${idx}`}
                   type="button"
                   onClick={() => setActiveMedia(`image-${idx}`)}
-                  className={`aspect-[4/3] bg-[#EBE5D9] overflow-hidden border transition-all ${
+                  className={`aspect-[4/3] bg-[#E6DFD2] overflow-hidden border transition-all ${
                     activeMedia === `image-${idx}`
-                      ? 'border-[#171717] ring-1 ring-[#B69A72]'
-                      : 'border-[#171717]/10 opacity-75 hover:opacity-100'
+                      ? 'border-[#111111] ring-2 ring-[#B69A72]'
+                      : 'border-[#111111]/18 opacity-80 hover:opacity-100'
                   }`}
                 >
                   <img
@@ -195,22 +194,24 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setActiveMedia('video')}
-                className={`relative aspect-[4/3] bg-[#171717] overflow-hidden border transition-all ${
+                className={`relative aspect-[4/3] bg-[#111111] overflow-hidden border transition-all ${
                   activeMedia === 'video'
-                    ? 'border-[#B69A72] ring-1 ring-[#B69A72]'
-                    : 'border-[#171717]/10 opacity-85 hover:opacity-100'
+                    ? 'border-[#111111] ring-2 ring-[#B69A72]'
+                    : 'border-[#111111]/25 opacity-95 hover:opacity-100'
                 }`}
               >
                 <img
                   src={product.demoPoster}
                   alt="Product demonstration video"
-                  className="w-full h-full object-cover opacity-55"
+                  className="w-full h-full object-cover opacity-40"
                 />
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-[#F5F1E9] gap-1">
-                  <span className="w-8 h-8 rounded-full bg-[#B69A72] text-[#171717] flex items-center justify-center">
+                <div className="absolute inset-0 bg-[#111111]/45 flex flex-col items-center justify-center text-[#FFFFFF] gap-1">
+                  <span className="w-8 h-8 rounded-full bg-[#D4B88C] text-[#111111] flex items-center justify-center shadow-sm">
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </span>
-                  <span className="text-[9px] uppercase tracking-[0.18em]">Demo Film</span>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.18em]">
+                    Demo Film
+                  </span>
                 </div>
               </button>
             </div>
@@ -218,28 +219,29 @@ export function ProductDetailPage() {
 
           {/* Right: Purchase & Technical Specifications */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-2 border-b border-[#171717]/10 pb-5">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#B69A72]">
+            <div className="space-y-2 border-b border-[#111111]/15 pb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6E5432]">
                 {product.category} · {product.shape}
               </p>
               <div className="flex items-baseline justify-between gap-4">
-                <h1 className="font-serif text-4xl sm:text-5xl text-[#171717]">{product.name}</h1>
-                <span className="text-xl font-medium text-[#171717] tabular-nums">
+                <h1 className="font-serif text-4xl sm:text-5xl text-[#111111]">{product.name}</h1>
+                <span className="text-xl font-semibold text-[#111111] tabular-nums">
                   {formatINR(product.price)}
                 </span>
               </div>
-              <p className="text-sm text-[#5A554E]">{product.subtitle}</p>
+              <p className="text-sm text-[#3E3A35]">{product.subtitle}</p>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#171717]/85 leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#111111]/90 leading-relaxed">
               {product.description}
             </p>
 
             {/* Color Variants */}
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="uppercase tracking-[0.18em] text-[#5A554E]">
-                  Frame Finish: <strong className="text-[#171717] font-medium">{activeVariant.name}</strong>
+                <span className="uppercase tracking-[0.18em] text-[#3E3A35]">
+                  Frame Finish:{' '}
+                  <strong className="text-[#111111] font-semibold">{activeVariant.name}</strong>
                 </span>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -253,12 +255,12 @@ export function ProductDetailPage() {
                     }}
                     className={`inline-flex items-center gap-2.5 px-3.5 py-2 border text-xs transition-colors ${
                       idx === selectedVariantIdx
-                        ? 'border-[#171717] bg-[#FFFFFF] text-[#171717] font-medium'
-                        : 'border-[#171717]/15 bg-transparent text-[#5A554E] hover:border-[#171717]'
+                        ? 'border-[#111111] bg-[#FFFFFF] text-[#111111] font-semibold ring-1 ring-[#111111]'
+                        : 'border-[#111111]/25 bg-[#FFFFFF]/60 text-[#3E3A35] hover:border-[#111111] hover:text-[#111111]'
                     }`}
                   >
                     <span
-                      className="w-3.5 h-3.5 rounded-full border border-[#171717]/20"
+                      className="w-3.5 h-3.5 rounded-full border border-[#111111]/30"
                       style={{ backgroundColor: variant.swatch }}
                     />
                     <span>{variant.name}</span>
@@ -273,7 +275,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => addToCart(product, activeVariant.name, 1, true)}
-                  className="flex-1 py-4 px-6 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.2em] hover:bg-[#2b2b2b] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 py-4 px-6 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors flex items-center justify-center gap-2"
                 >
                   <ShoppingBag className="w-4 h-4" /> Add to Bag — {formatINR(product.price)}
                 </button>
@@ -282,8 +284,8 @@ export function ProductDetailPage() {
                   onClick={() => toggleWishlist(product)}
                   className={`px-4 border transition-colors flex items-center justify-center ${
                     isSaved
-                      ? 'border-[#B69A72] bg-[#B69A72]/15 text-[#171717]'
-                      : 'border-[#171717]/20 bg-[#FFFFFF] text-[#171717] hover:border-[#171717]'
+                      ? 'border-[#6E5432] bg-[#B69A72]/20 text-[#111111]'
+                      : 'border-[#111111]/30 bg-[#FFFFFF] text-[#111111] hover:border-[#111111]'
                   }`}
                   aria-label={isSaved ? 'Remove from wishlist' : 'Add to wishlist'}
                 >
@@ -299,61 +301,63 @@ export function ProductDetailPage() {
                 to={`/virtual-try-on?product=${product.slug}&variant=${encodeURIComponent(
                   activeVariant.name
                 )}`}
-                className="w-full py-3.5 px-6 bg-[#FFFFFF] border border-[#171717]/25 text-[#171717] text-xs uppercase tracking-[0.2em] hover:border-[#171717] transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 bg-[#FFFFFF] border border-[#111111]/35 text-[#111111] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors flex items-center justify-center gap-2"
               >
                 <Camera className="w-4 h-4 text-[#B69A72]" /> Try On Live With Camera
               </Link>
             </div>
 
             {/* Technical Optical Specs */}
-            <div className="bg-[#FFFFFF] border border-[#171717]/10 p-5 space-y-4">
+            <div className="bg-[#FFFFFF] border border-[#111111]/15 p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs uppercase tracking-[0.2em] text-[#171717] font-medium">
+                <h2 className="text-xs uppercase tracking-[0.2em] text-[#111111] font-semibold">
                   Specifications & Sizing
                 </h2>
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#9B7F58] hover:text-[#171717] underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E5432] hover:text-[#111111] underline underline-offset-4"
                 >
                   <Ruler className="w-3.5 h-3.5" /> Size Guide
                 </button>
               </div>
 
-              <dl className="divide-y divide-[#171717]/8 text-xs">
+              <dl className="divide-y divide-[#111111]/12 text-xs">
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A554E]">Lens Technology</dt>
-                  <dd className="text-[#171717] text-right">{product.lensType}</dd>
+                  <dt className="text-[#3E3A35]">Lens Technology</dt>
+                  <dd className="text-[#111111] font-medium text-right">{product.lensType}</dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A554E]">Frame Material</dt>
-                  <dd className="text-[#171717] text-right">{product.material}</dd>
+                  <dt className="text-[#3E3A35]">Frame Material</dt>
+                  <dd className="text-[#111111] font-medium text-right">{product.material}</dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A554E]">Dimensions</dt>
-                  <dd className="text-[#171717] font-mono text-[11px] text-right">
+                  <dt className="text-[#3E3A35]">Dimensions</dt>
+                  <dd className="text-[#111111] font-mono text-[11px] font-medium text-right">
                     {formatDimensions(product.dimensions)}
                   </dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A554E]">Fit Profile</dt>
-                  <dd className="text-[#171717] text-right">{fitSizeLabel}</dd>
+                  <dt className="text-[#3E3A35]">Fit Profile</dt>
+                  <dd className="text-[#111111] font-medium text-right">{fitSizeLabel}</dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A554E]">Recommended Faces</dt>
-                  <dd className="text-[#171717] text-right">{product.faceShapes.join(' · ')}</dd>
+                  <dt className="text-[#3E3A35]">Recommended Faces</dt>
+                  <dd className="text-[#111111] font-medium text-right">
+                    {product.faceShapes.join(' · ')}
+                  </dd>
                 </div>
               </dl>
 
-              <div className="pt-2 flex flex-wrap gap-4 text-[11px] text-[#5A554E] border-t border-[#171717]/8">
+              <div className="pt-2.5 flex flex-wrap gap-4 text-[11px] text-[#3E3A35] border-t border-[#111111]/12">
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#B69A72]" /> Hard Leatherette Case
+                  <Check className="w-3.5 h-3.5 text-[#6E5432]" /> Hard Leatherette Case
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#B69A72]" /> 2-Year Optical Warranty
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#6E5432]" /> 2-Year Optical Warranty
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#B69A72]" /> Microfiber Atelier Cloth
+                  <Sparkles className="w-3.5 h-3.5 text-[#6E5432]" /> Microfiber Atelier Cloth
                 </span>
               </div>
             </div>
@@ -362,20 +366,20 @@ export function ProductDetailPage() {
       </section>
 
       {/* Related Frames */}
-      <section className="border-t border-[#171717]/10 bg-[#EBE5D9]/55 py-16">
+      <section className="border-t border-[#111111]/15 bg-[#E6DFD2] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#9B7F58]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6E5432]">
                 Complementary Pieces
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#111111] mt-1">
                 You May Also Consider
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-xs uppercase tracking-[0.18em] text-[#171717] hover:text-[#B69A72]"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:text-[#6E5432] border-b border-[#111111]/40 pb-1"
             >
               View Archive
             </Link>
@@ -397,35 +401,35 @@ export function ProductDetailPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSizeGuideOpen(false)}
-              className="fixed inset-0 bg-[#171717]/55 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#111111]/60 backdrop-blur-xs"
             />
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="relative z-10 w-full max-w-xl bg-[#F5F1E9] border border-[#171717]/15 p-6 sm:p-8 shadow-2xl space-y-6"
+              className="relative z-10 w-full max-w-xl bg-[#F5F1E9] border border-[#111111]/25 p-6 sm:p-8 shadow-2xl space-y-6"
               role="dialog"
               aria-modal="true"
               aria-label="KLARA Frame Size Guide"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#B69A72]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
                     Optical Blueprint
                   </p>
-                  <h2 className="font-serif text-3xl text-[#171717]">{product.name} Sizing</h2>
+                  <h2 className="font-serif text-3xl text-[#111111]">{product.name} Sizing</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(false)}
-                  className="p-1.5 text-[#171717] hover:text-[#B69A72]"
+                  className="p-1.5 text-[#111111] hover:bg-[#E6DFD2] rounded-full"
                   aria-label="Close size guide"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="bg-[#FFFFFF] border border-[#171717]/10 p-6 flex flex-col items-center space-y-4">
+              <div className="bg-[#FFFFFF] border border-[#111111]/15 p-6 flex flex-col items-center space-y-4">
                 <div className="w-56">
                   <EyewearFrameSvg
                     shape={product.shape}
@@ -436,37 +440,37 @@ export function ProductDetailPage() {
                     showReflections={false}
                   />
                 </div>
-                <div className="grid grid-cols-4 gap-3 w-full text-center pt-3 border-t border-[#171717]/10 text-xs">
+                <div className="grid grid-cols-4 gap-3 w-full text-center pt-3 border-t border-[#111111]/15 text-xs">
                   <div>
-                    <p className="font-mono text-base text-[#171717]">
+                    <p className="font-mono text-base font-medium text-[#111111]">
                       {product.dimensions.lensWidth} mm
                     </p>
-                    <p className="text-[#5A554E] mt-0.5">Lens Width</p>
+                    <p className="text-[#3E3A35] mt-0.5">Lens Width</p>
                   </div>
                   <div>
-                    <p className="font-mono text-base text-[#171717]">
+                    <p className="font-mono text-base font-medium text-[#111111]">
                       {product.dimensions.bridgeWidth} mm
                     </p>
-                    <p className="text-[#5A554E] mt-0.5">Bridge</p>
+                    <p className="text-[#3E3A35] mt-0.5">Bridge</p>
                   </div>
                   <div>
-                    <p className="font-mono text-base text-[#171717]">
+                    <p className="font-mono text-base font-medium text-[#111111]">
                       {product.dimensions.templeLength} mm
                     </p>
-                    <p className="text-[#5A554E] mt-0.5">Temple</p>
+                    <p className="text-[#3E3A35] mt-0.5">Temple</p>
                   </div>
                   <div>
-                    <p className="font-mono text-base text-[#171717]">
+                    <p className="font-mono text-base font-medium text-[#111111]">
                       {product.dimensions.frameWidth} mm
                     </p>
-                    <p className="text-[#5A554E] mt-0.5">Total Width</p>
+                    <p className="text-[#3E3A35] mt-0.5">Total Width</p>
                   </div>
                 </div>
               </div>
 
-              <p className="text-xs text-[#5A554E] leading-relaxed">
+              <p className="text-xs text-[#3E3A35] leading-relaxed">
                 Compare these millimeter markings against the inside temple arm of your favourite
-                current pair. Classification: <strong className="text-[#171717]">{fitSizeLabel}</strong>.
+                current pair. Classification: <strong className="text-[#111111]">{fitSizeLabel}</strong>.
               </p>
             </motion.div>
           </div>

@@ -18,7 +18,7 @@ export function HomePage() {
   const heroImageY = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['0%', '14%']
+    prefersReducedMotion ? ['0%', '0%'] : ['0%', '12%']
   );
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -40,42 +40,40 @@ export function HomePage() {
   };
 
   return (
-    <div className="bg-[#F5F1E9] text-[#171717]">
+    <div className="bg-[#F5F1E9] text-[#111111]">
       {/* 3. HERO CAMPAIGN SECTION */}
       <section
         ref={heroRef}
-        className="relative min-h-[78vh] sm:min-h-[84vh] lg:min-h-[88vh] flex items-end lg:items-center overflow-hidden border-b border-[#171717]/10"
+        className="relative min-h-[78vh] sm:min-h-[84vh] lg:min-h-[88vh] flex items-end lg:items-center overflow-hidden border-b border-[#111111]/15"
       >
-        <motion.div
-          style={{ y: heroImageY }}
-          className="absolute inset-0 z-0"
-        >
+        <motion.div style={{ y: heroImageY }} className="absolute inset-0 z-0">
           <img
             src="/images/editorial/hero-campaign.jpg"
             alt="KLARA Autumn/Winter Optical & Sun Campaign"
-            className="w-full h-full object-cover object-[72%_20%] sm:object-center"
+            className="w-full h-full object-cover object-[72%_18%] sm:object-[68%_20%] lg:object-center"
           />
-          {/* Subtle directional ivory gradient for effortless editorial legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F5F1E9] via-[#F5F1E9]/55 to-transparent lg:bg-gradient-to-r lg:from-[#F5F1E9]/95 lg:via-[#F5F1E9]/55 lg:to-transparent" />
+          {/* High-contrast directional gradient scrims for crisp legibility on both mobile bottom crop & desktop left column */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F5F1E9] via-[#F5F1E9]/88 via-48% to-[#F5F1E9]/15 lg:hidden" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#F5F1E9]/96 via-[#F5F1E9]/82 via-42% to-transparent" />
         </motion.div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-xl space-y-6"
+            className="max-w-xl space-y-5 sm:space-y-6"
           >
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#9B7F58] font-medium">
+            <p className="inline-block px-3 py-1 bg-[#FFFFFF]/90 border border-[#111111]/15 text-[11px] uppercase tracking-[0.26em] text-[#6E5432] font-semibold">
               Edition 04 · Sun & Optical Atelier
             </p>
 
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.02] text-[#171717] font-normal">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.6rem] leading-[1.02] text-[#111111] font-normal">
               See Yourself <br />
-              <span className="italic font-normal text-[#9B7F58]">Differently.</span>
+              <span className="italic font-normal text-[#6E5432]">Differently.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#171717]/80 leading-relaxed max-w-md">
+            <p className="text-sm sm:text-base text-[#272420] leading-relaxed max-w-md font-normal">
               Sculptural frames milled from Italian Mazzucchelli acetate and Sabae
               beta-titanium. Quiet architectural luxury engineered for everyday poise.
             </p>
@@ -83,13 +81,13 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 to="/shop"
-                className="px-7 py-3.5 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.2em] hover:bg-[#2b2b2b] transition-colors inline-flex items-center gap-2.5"
+                className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2.5 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F1E9]"
               >
                 Explore Collection <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/virtual-try-on"
-                className="px-7 py-3.5 bg-[#F5F1E9]/90 backdrop-blur-xs border border-[#171717]/25 text-[#171717] text-xs uppercase tracking-[0.2em] hover:border-[#171717] hover:bg-[#FFFFFF] transition-colors inline-flex items-center gap-2"
+                className="px-7 py-3.5 bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#111111]/35 text-[#111111] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors inline-flex items-center gap-2 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
               >
                 <Camera className="w-3.5 h-3.5 text-[#B69A72]" /> Virtual Try-On
               </Link>
@@ -102,16 +100,16 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-lg">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-[#B69A72]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
               Curated Capsule
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111]">
               Featured Silhouettes
             </h2>
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#171717] border-b border-[#171717]/30 pb-1 hover:border-[#B69A72] hover:text-[#B69A72] transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111]/45 pb-1 hover:border-[#6E5432] hover:text-[#6E5432] transition-colors self-start md:self-auto"
           >
             View All 14 Frames <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -125,9 +123,9 @@ export function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group bg-[#FFFFFF] border border-[#171717]/8 overflow-hidden flex flex-col"
+              className="group bg-[#FFFFFF] border border-[#111111]/15 hover:border-[#111111]/45 transition-colors overflow-hidden flex flex-col shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
             >
-              <Link to={`/product/${product.slug}`} className="block aspect-[4/3] bg-[#EBE5D9] overflow-hidden">
+              <Link to={`/product/${product.slug}`} className="block aspect-[4/3] bg-[#E6DFD2] overflow-hidden">
                 <img
                   src={product.images[0]}
                   alt={product.name}
@@ -137,20 +135,22 @@ export function HomePage() {
               </Link>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#B69A72]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
                     {product.category} · {product.shape}
                   </span>
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-2xl text-[#171717]">{product.name}</h3>
-                    <span className="text-sm font-medium tabular-nums">
+                    <h3 className="font-serif text-2xl font-medium text-[#111111]">
+                      {product.name}
+                    </h3>
+                    <span className="text-sm font-semibold text-[#111111] tabular-nums">
                       {formatINR(product.price)}
                     </span>
                   </div>
-                  <p className="text-sm text-[#5A554E] line-clamp-2">{product.description}</p>
+                  <p className="text-sm text-[#3E3A35] line-clamp-2">{product.description}</p>
                 </div>
                 <Link
                   to={`/product/${product.slug}`}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#171717] group-hover:text-[#B69A72] transition-colors pt-2"
+                  className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#111111] group-hover:text-[#6E5432] transition-colors pt-2 border-t border-[#111111]/10"
                 >
                   Discover Piece <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -161,20 +161,20 @@ export function HomePage() {
       </section>
 
       {/* 5. BESTSELLING EYEWEAR PRODUCTS */}
-      <section className="bg-[#EBE5D9]/65 border-y border-[#171717]/10 py-16 sm:py-24">
+      <section className="bg-[#E6DFD2] border-y border-[#111111]/15 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-[#9B7F58]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6E5432]">
                 Most Requested
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111]">
                 Signature Bestsellers
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-xs uppercase tracking-[0.18em] text-[#171717] hover:text-[#B69A72] inline-flex items-center gap-2"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-[#111111] hover:text-[#6E5432] border-b border-[#111111]/40 pb-1 inline-flex items-center gap-2 self-start md:self-auto"
             >
               Shop Full Archive <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -194,7 +194,7 @@ export function HomePage() {
           {/* Sunglasses */}
           <Link
             to="/shop?category=Sunglasses"
-            className="group relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#EBE5D9] block border border-[#171717]/10"
+            className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
           >
             <img
               src="/images/editorial/editorial-sunglasses.jpg"
@@ -202,16 +202,18 @@ export function HomePage() {
               loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/78 via-[#171717]/20 to-transparent" />
-            <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#B69A72]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-48% to-[#111111]/10" />
+            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
                 UV400 & Polarized Optics
               </p>
-              <h3 className="font-serif text-3xl sm:text-4xl">The Sun Collection</h3>
-              <p className="text-sm text-[#D9D3C8] max-w-sm">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                The Sun Collection
+              </h3>
+              <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
                 Sculpted cellulose acetate and Sabae titanium frames calibrated for bright daylight.
               </p>
-              <span className="inline-flex items-center gap-2 pt-2 text-xs uppercase tracking-[0.2em] border-b border-[#B69A72] pb-1">
+              <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
                 Shop Sunglasses <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
@@ -220,24 +222,26 @@ export function HomePage() {
           {/* Optical */}
           <Link
             to="/shop?category=Optical"
-            className="group relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#EBE5D9] block border border-[#171717]/10"
+            className="group relative aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/3] overflow-hidden bg-[#111111] block border border-[#111111]/20"
           >
             <img
               src="/images/editorial/editorial-optical.jpg"
               alt="KLARA Optical Frames Collection"
               loading="lazy"
-              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/78 via-[#171717]/20 to-transparent" />
-            <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#B69A72]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/60 via-48% to-[#111111]/10" />
+            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-[#F5F1E9] space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E2CCA8]">
                 Prescription & Blue-Light Ready
               </p>
-              <h3 className="font-serif text-3xl sm:text-4xl">Optical Architecture</h3>
-              <p className="text-sm text-[#D9D3C8] max-w-sm">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
+                Optical Architecture
+              </h3>
+              <p className="text-sm text-[#F0EBE1] max-w-sm leading-relaxed">
                 Featherweight wirework and balanced panto silhouettes for effortless daily focus.
               </p>
-              <span className="inline-flex items-center gap-2 pt-2 text-xs uppercase tracking-[0.2em] border-b border-[#B69A72] pb-1">
+              <span className="inline-flex items-center gap-2 pt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#E2CCA8] pb-1">
                 Shop Optical Frames <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
@@ -246,38 +250,38 @@ export function HomePage() {
       </section>
 
       {/* 7. VIRTUAL TRY-ON PROMOTIONAL SECTION */}
-      <section className="bg-[#FFFFFF] border-y border-[#171717]/10">
+      <section className="bg-[#FFFFFF] border-y border-[#111111]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#F5F1E9] border border-[#171717]/10 text-[11px] uppercase tracking-[0.22em] text-[#9B7F58]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#F5F1E9] border border-[#111111]/20 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
               <Camera className="w-3.5 h-3.5" /> Real-Time Landmark Fitting
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
               Try Every Frame Live, Before It Arrives
             </h2>
-            <p className="text-sm sm:text-base text-[#5A554E] leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed max-w-lg">
               Powered by real-time browser facial landmark tracking, the KLARA Digital Mirror
               aligns bridge width, lens tilt, and colourways naturally to your face in seconds—with
               full privacy and zero photo uploads required.
             </p>
-            <div className="grid grid-cols-3 gap-4 py-3 border-y border-[#171717]/10 text-xs">
+            <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#111111]/15 text-xs">
               <div>
-                <p className="font-serif text-xl text-[#171717]">468</p>
-                <p className="text-[#5A554E] mt-0.5">Facial Landmarks</p>
+                <p className="font-serif text-2xl text-[#111111]">468</p>
+                <p className="text-[#3E3A35] mt-0.5">Facial Landmarks</p>
               </div>
               <div>
-                <p className="font-serif text-xl text-[#171717]">14</p>
-                <p className="text-[#5A554E] mt-0.5">Live Frame Models</p>
+                <p className="font-serif text-2xl text-[#111111]">14</p>
+                <p className="text-[#3E3A35] mt-0.5">Live Frame Models</p>
               </div>
               <div>
-                <p className="font-serif text-xl text-[#171717]">100%</p>
-                <p className="text-[#5A554E] mt-0.5">On-Device Private</p>
+                <p className="font-serif text-2xl text-[#111111]">100%</p>
+                <p className="text-[#3E3A35] mt-0.5">On-Device Private</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/virtual-try-on"
-                className="px-7 py-3.5 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.2em] hover:bg-[#2b2b2b] transition-colors inline-flex items-center gap-2"
+                className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
               >
                 Launch Virtual Try-On <ArrowRight className="w-4 h-4" />
               </Link>
@@ -285,16 +289,15 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#EBE5D9] overflow-hidden border border-[#171717]/10">
+            <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
               <img
                 src="/images/editorial/editorial-tryon.jpg"
                 alt="KLARA Virtual Try-On Experience"
                 loading="lazy"
                 className="w-full h-full object-cover object-top"
               />
-              {/* Subtle optical alignment framing marks */}
-              <div className="absolute inset-6 border border-[#F5F1E9]/40 pointer-events-none">
-                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#171717]/80 text-[#F5F1E9] text-[10px] uppercase tracking-[0.2em]">
+              <div className="absolute inset-5 border border-[#111111]/25 pointer-events-none">
+                <span className="absolute top-3 left-3 px-3 py-1.5 bg-[#111111]/92 text-[#F5F1E9] text-[10px] font-medium uppercase tracking-[0.2em]">
                   MONOLITH 03 · Fitted
                 </span>
               </div>
@@ -307,7 +310,7 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#EBE5D9] overflow-hidden border border-[#171717]/10">
+            <div className="relative aspect-[4/4.6] max-w-md mx-auto bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
               <img
                 src="/images/editorial/editorial-faceshape.jpg"
                 alt="KLARA Face Shape Proportion Study"
@@ -318,13 +321,13 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#EBE5D9] text-[11px] uppercase tracking-[0.22em] text-[#9B7F58]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E6DFD2] border border-[#111111]/15 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5432]">
               <ScanFace className="w-3.5 h-3.5" /> Facial Proportion Guide
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
               Tailored Proportions for Your Bone Structure
             </h2>
-            <p className="text-sm sm:text-base text-[#5A554E] leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed max-w-lg">
               Upload a portrait or use your camera for an instant geometric styling suggestion across
               Oval, Round, Square, Heart, and Diamond silhouettes.
             </p>
@@ -333,7 +336,7 @@ export function HomePage() {
                 <Link
                   key={shape}
                   to={`/face-shape-finder?shape=${shape}`}
-                  className="px-4 py-2 bg-[#FFFFFF] border border-[#171717]/12 text-xs uppercase tracking-[0.16em] text-[#171717] hover:border-[#B69A72] hover:text-[#9B7F58] transition-colors"
+                  className="px-4 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs font-medium uppercase tracking-[0.16em] text-[#111111] hover:bg-[#111111] hover:text-[#F5F1E9] hover:border-[#111111] transition-colors"
                 >
                   {shape}
                 </Link>
@@ -342,7 +345,7 @@ export function HomePage() {
             <div className="pt-2">
               <Link
                 to="/face-shape-finder"
-                className="px-7 py-3.5 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.2em] hover:bg-[#2b2b2b] transition-colors inline-flex items-center gap-2"
+                className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center gap-2"
               >
                 Find Your Frame Shape <ArrowRight className="w-4 h-4" />
               </Link>
@@ -352,20 +355,20 @@ export function HomePage() {
       </section>
 
       {/* 9. VIDEO COMMERCE / STYLE STORIES SECTION */}
-      <section className="bg-[#171717] text-[#F5F1E9] py-16 sm:py-24">
+      <section className="bg-[#111111] text-[#F5F1E9] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#B69A72]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4B88C]">
                 Editorial Cinema
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F5F1E9]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#FFFFFF]">
                 Style Stories in Motion
               </h2>
             </div>
             <Link
               to="/video-commerce"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5F1E9] border-b border-[#B69A72] pb-1 hover:text-[#B69A72] transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] border-b border-[#D4B88C] pb-1 hover:text-[#D4B88C] transition-colors self-start md:self-auto"
             >
               Watch & Shop All Reels <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -378,27 +381,29 @@ export function HomePage() {
                 <Link
                   key={story.id}
                   to={`/video-commerce?story=${story.id}`}
-                  className="group relative aspect-[3/4] overflow-hidden bg-[#242424] border border-white/10 block"
+                  className="group relative aspect-[3/4] overflow-hidden bg-[#1E1E1E] border border-white/15 block"
                 >
                   <img
                     src={story.poster}
                     alt={story.title}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/90 via-[#171717]/15 to-transparent" />
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#F5F1E9]/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:bg-[#B69A72] group-hover:border-[#B69A72] group-hover:text-[#171717] transition-colors">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/95 via-[#111111]/55 via-42% to-[#111111]/15" />
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#111111]/80 backdrop-blur-md border border-white/35 text-[#FFFFFF] flex items-center justify-center group-hover:bg-[#D4B88C] group-hover:border-[#D4B88C] group-hover:text-[#111111] transition-colors">
                     <Play className="w-4 h-4 fill-current ml-0.5" />
                   </div>
                   <div className="absolute inset-x-5 bottom-5 space-y-1.5">
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#B69A72]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E2CCA8]">
                       {story.subtitle}
                     </p>
-                    <h3 className="font-serif text-2xl text-[#F5F1E9]">{story.title}</h3>
+                    <h3 className="font-serif text-2xl text-[#FFFFFF]">{story.title}</h3>
                     {linked && (
-                      <p className="text-xs text-[#D9D3C8] flex items-center justify-between pt-1 border-t border-white/15">
+                      <p className="text-xs text-[#E5E0D6] flex items-center justify-between pt-1.5 border-t border-white/20">
                         <span>Featuring {linked.name}</span>
-                        <span className="tabular-nums">{formatINR(linked.price)}</span>
+                        <span className="tabular-nums font-medium text-[#FFFFFF]">
+                          {formatINR(linked.price)}
+                        </span>
                       </p>
                     )}
                   </div>
@@ -413,30 +418,34 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#B69A72]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6E5432]">
               The KLARA Atelier
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111111] leading-tight">
               Precision Optics, <br />
               Quiet Permanence.
             </h2>
-            <p className="text-sm sm:text-base text-[#5A554E] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#3E3A35] leading-relaxed">
               Every KLARA frame passes through forty-two hand-finishing stages. From plant-derived
               Mazzucchelli cellulose acetate cured for six months to featherweight Sabae titanium
               hinges, our standard is accessible luxury built to age gracefully alongside you.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3">
-              <div className="p-5 bg-[#FFFFFF] border border-[#171717]/8 space-y-1.5">
-                <Sparkles className="w-4 h-4 text-[#B69A72]" strokeWidth={1.6} />
-                <h3 className="font-serif text-xl text-[#171717]">Italian Cellulose Acetate</h3>
-                <p className="text-xs text-[#5A554E] leading-relaxed">
+              <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
+                <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
+                <h3 className="font-serif text-xl font-medium text-[#111111]">
+                  Italian Cellulose Acetate
+                </h3>
+                <p className="text-xs text-[#3E3A35] leading-relaxed">
                   Hypoallergenic bio-acetate tumbled in beechwood chips for 72 hours for organic lustre.
                 </p>
               </div>
-              <div className="p-5 bg-[#FFFFFF] border border-[#171717]/8 space-y-1.5">
-                <Sparkles className="w-4 h-4 text-[#B69A72]" strokeWidth={1.6} />
-                <h3 className="font-serif text-xl text-[#171717]">Sabae Beta-Titanium</h3>
-                <p className="text-xs text-[#5A554E] leading-relaxed">
+              <div className="p-5 bg-[#FFFFFF] border border-[#111111]/15 space-y-1.5">
+                <Sparkles className="w-4 h-4 text-[#6E5432]" strokeWidth={1.75} />
+                <h3 className="font-serif text-xl font-medium text-[#111111]">
+                  Sabae Beta-Titanium
+                </h3>
+                <p className="text-xs text-[#3E3A35] leading-relaxed">
                   Corrosion-proof memory titanium engineered for balanced temple poise and 14g lightness.
                 </p>
               </div>
@@ -444,7 +453,7 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] bg-[#EBE5D9] overflow-hidden border border-[#171717]/10">
+            <div className="aspect-[4/3] bg-[#E6DFD2] overflow-hidden border border-[#111111]/18">
               <img
                 src="/images/editorial/editorial-craftsmanship.jpg"
                 alt="Hand-polished acetate and champagne gold hinge craftsmanship"
@@ -457,17 +466,18 @@ export function HomePage() {
       </section>
 
       {/* 11. NEWSLETTER SUBSCRIPTION SECTION */}
-      <section className="bg-[#EBE5D9] border-t border-[#171717]/10 py-16 sm:py-20">
+      <section className="bg-[#E6DFD2] border-t border-[#111111]/15 py-16 sm:py-20">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#9B7F58]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6E5432]">
             Private Dispatch
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#171717]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#111111]">
             Join the KLARA Atelier List
           </h2>
-          <p className="text-sm text-[#5A554E] leading-relaxed">
+          <p className="text-sm text-[#3E3A35] leading-relaxed">
             Early access to numbered seasonal releases, architectural lookbooks, and complimentary
-            10% welcome privilege with code <span className="font-mono text-[#171717]">KLARA10</span>.
+            10% welcome privilege with code{' '}
+            <span className="font-mono font-semibold text-[#111111]">KLARA10</span>.
           </p>
 
           <form
@@ -484,16 +494,16 @@ export function HomePage() {
               }}
               placeholder="you@domain.com"
               aria-label="Email address"
-              className="flex-1 px-4 py-3.5 bg-[#FFFFFF] border border-[#171717]/15 text-sm text-[#171717] placeholder:text-[#5A554E]/60 focus:outline-none focus:border-[#B69A72]"
+              className="flex-1 px-4 py-3.5 bg-[#FFFFFF] border border-[#111111]/25 text-sm text-[#111111] placeholder:text-[#3E3A35]/70 focus:outline-none focus:border-[#111111]"
             />
             <button
               type="submit"
               disabled={newsletterStatus === 'loading'}
-              className="px-7 py-3.5 bg-[#171717] text-[#F5F1E9] text-xs uppercase tracking-[0.2em] hover:bg-[#2b2b2b] transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+              className="px-7 py-3.5 bg-[#111111] text-[#F5F1E9] text-xs font-medium uppercase tracking-[0.2em] hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-2 shrink-0"
             >
               {newsletterStatus === 'success' ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#B69A72]" /> Joined
+                  <Check className="w-3.5 h-3.5 text-[#D4B88C]" /> Joined
                 </>
               ) : (
                 'Subscribe'
@@ -501,10 +511,10 @@ export function HomePage() {
             </button>
           </form>
           {newsletterStatus === 'error' && (
-            <p className="text-xs text-[#9e3f35]">Please enter a valid email address.</p>
+            <p className="text-xs text-[#8F281E]">Please enter a valid email address.</p>
           )}
           {newsletterStatus === 'success' && (
-            <p className="text-xs text-[#9B7F58]">
+            <p className="text-xs font-medium text-[#6E5432]">
               Thank you. Your private atelier dispatch is confirmed.
             </p>
           )}
