@@ -225,33 +225,33 @@ export function ShopPage() {
 
       {/* Toolbar: Search + Sort + Mobile Filter Toggle */}
       <div className="border-b border-[#111111]/15 bg-[#F5F1E9] sticky top-[61px] sm:top-[69px] z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 flex-1 min-w-[200px] max-w-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:flex-1 min-w-0 max-w-md">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#111111]/30 text-xs font-medium uppercase tracking-[0.15em] bg-[#FFFFFF] text-[#111111]"
+              className="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 border border-[#111111]/30 text-xs font-medium uppercase tracking-[0.14em] bg-[#FFFFFF] text-[#111111]"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </button>
 
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#3E3A35] absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-[#3E3A35] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search silhouette, colour, material..."
+                placeholder="Search silhouette, colour..."
                 aria-label="Search eyewear"
-                className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs text-[#111111] placeholder:text-[#3E3A35]/70 focus:outline-none focus:border-[#111111]"
+                className="w-full min-w-0 pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#111111]/25 text-xs text-[#111111] placeholder:text-[#3E3A35]/70 focus:outline-none focus:border-[#111111]"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-medium text-[#3E3A35] hidden sm:inline tabular-nums">
+          <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
+            <span className="text-xs font-medium text-[#3E3A35] tabular-nums">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'frame' : 'frames'}
             </span>
             <select
